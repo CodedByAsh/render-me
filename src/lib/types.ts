@@ -1,13 +1,7 @@
-export type FormValue = {
+export type ResumeInfo = {
   name: string;
   email: string;
   contact: string;
-};
-
-export type UserInfo = {
-  name: string;
-  email: string;
-  contact: number;
 };
 
 export type Resume = {
