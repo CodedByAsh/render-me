@@ -6,7 +6,6 @@ import { db } from "@/lib/firebase";
 import { ResumeInfo } from "@/lib/types";
 import { useResumeData } from "@/lib/utils";
 import { doc, setDoc } from "firebase/firestore";
-
 import { useForm } from "react-hook-form";
 
 export default function Dashboard() {
