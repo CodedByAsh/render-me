@@ -32,7 +32,7 @@ export function useResumeData(uid: string | null) {
     if (!uid) return;
     setLoading(true);
     try {
-      const response = await fetch("api/resume", {
+      const response = await fetch("/api/resume", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, formData }),

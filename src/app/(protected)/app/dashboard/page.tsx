@@ -3,14 +3,14 @@
 import RequireAuth from "@/components/RequireAuth";
 import { useResumeData } from "@/hooks/useResumeApi";
 import { useAuth } from "@/lib/authContext";
-import { db } from "@/lib/firebase";
+
 import { ResumeInfo } from "@/lib/types";
-import { doc, setDoc } from "firebase/firestore";
+
 import { useForm } from "react-hook-form";
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const { resumeData } = useResumeData(user!.uid);
+  const { resumeData, updateResumeData } = useResumeData(user!.uid);
 
   const {
     register,
@@ -20,22 +20,7 @@ export default function Dashboard() {
   } = useForm();
 
   const onSubmit = async (formData: ResumeInfo) => {
-    if (!user) {
-      return;
-    }
-
-    try {
-      await setDoc(doc(db, "resume", user.uid), {
-        ...formData,
-        uid: user.uid,
-      });
-      console.log("User data saved successfully");
-    } catch (error) {
-      console.error("Error saving user data:", error);
-      return;
-    }
-    setResumeData(formData);
-    console.log("submitted", formData);
+    updateResumeData(formData);
   };
 
   return (
