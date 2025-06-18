@@ -4,6 +4,7 @@ import { useContextFormData } from "@/context/formDataContext";
 import { ResumeInfo } from "@/lib/types";
 import React from "react";
 import { useForm } from "react-hook-form";
+import Button from "./Button";
 
 export default function ResumeForm() {
   const { updateResumeData } = useContextFormData();
@@ -44,12 +45,12 @@ export default function ResumeForm() {
           className="border border-gray-300 rounded-md p-2"
         />
 
-        <button
-          type="submit"
+        <Button
           className="bg-black text-white p-3 mt-5 rounded-md"
+          type="submit"
         >
-          Edit form
-        </button>
+          Edit Form
+        </Button>
       </form>
     </div>
   );
