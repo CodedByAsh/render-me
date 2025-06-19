@@ -6,7 +6,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import Button from "./Button";
 
-export default function ResumeForm() {
+export default function ResumeForm({ onSuccess }: { onSuccess?: () => void }) {
   const { updateResumeData } = useContextFormData();
 
   const {
@@ -17,6 +17,7 @@ export default function ResumeForm() {
 
   const onSubmit = (formData: ResumeInfo) => {
     updateResumeData(formData);
+    if (onSuccess) onSuccess();
   };
 
   return (
@@ -44,12 +45,11 @@ export default function ResumeForm() {
           type="tel"
           className="border border-gray-300 rounded-md p-2"
         />
-
         <Button
-          className="bg-black text-white p-3 mt-5 rounded-md"
           type="submit"
+          className="bg-black text-white py-4 px-12 rounded-xl"
         >
-          Edit Form
+          Save changes
         </Button>
       </form>
     </div>
