@@ -8,6 +8,7 @@ import React, { createContext, useContext } from "react";
 type FormDataContextType = {
   resumeData: ResumeInfo | null;
   updateResumeData: (data: ResumeInfo) => void;
+  loading: boolean;
 };
 
 const FormDataContext = createContext<FormDataContextType | undefined>(
@@ -20,10 +21,11 @@ export const FormDataProvider = ({
   children: React.ReactNode;
 }) => {
   const { user } = useAuth();
-  const { resumeData, updateResumeData } = useResumeData(user!.uid);
+  if (!user) return null;
+  const { resumeData, updateResumeData, loading } = useResumeData(user!.uid);
 
   return (
-    <FormDataContext.Provider value={{ resumeData, updateResumeData }}>
+    <FormDataContext.Provider value={{ resumeData, updateResumeData, loading }}>
       {children}
     </FormDataContext.Provider>
   );

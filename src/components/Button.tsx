@@ -3,7 +3,7 @@ import React from "react";
 type ButtonProps = {
   children: React.ReactNode;
   type?: "button" | "submit" | "reset";
-  className: string;
+  className?: string;
 };
 
 export default function Button({ children, type, className }: ButtonProps) {
