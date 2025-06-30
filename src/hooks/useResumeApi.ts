@@ -1,10 +1,20 @@
 "use client";
 
+import { useAuth } from "@/lib/authContext";
 import { ResumeInfo } from "@/lib/types";
 import { useEffect, useState } from "react";
 
 export function useResumeData(uid: string | null) {
-  const [resumeData, setResumeData] = useState<ResumeInfo | null>(null);
+  const { user } = useAuth();
+  const defaultUser = {
+    name: user?.displayName || "Account has no username",
+    email: user?.email || "account has no email address",
+    contact: user?.phoneNumber || "Account has no phone number",
+  };
+
+  const [userPersonalInfo, setUserPersonalInfo] = useState<ResumeInfo | null>(
+    defaultUser
+  );
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,7 +28,7 @@ export function useResumeData(uid: string | null) {
           throw new Error("Failed to fetch resume data");
         }
         const data: ResumeInfo = await response.json();
-        setResumeData(data);
+        setUserPersonalInfo(data);
       } catch (error) {
         setError("failed to fetch resume data");
       } finally {
@@ -39,7 +49,7 @@ export function useResumeData(uid: string | null) {
       });
       const result = await response.json();
       if (result.success) {
-        setResumeData(formData);
+        setUserPersonalInfo(formData);
       } else {
         throw new Error(result.error || "Failed to update resume data");
       }
@@ -50,5 +60,5 @@ export function useResumeData(uid: string | null) {
     }
   };
 
-  return { resumeData, loading, error, updateResumeData };
+  return { userPersonalInfo, loading, error, updateResumeData };
 }
