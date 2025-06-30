@@ -5,9 +5,13 @@ import { ResumeInfo } from "@/lib/types";
 import React from "react";
 import { useForm } from "react-hook-form";
 import Button from "./Button";
+import { useAuth } from "@/lib/authContext";
 
 export default function ResumeForm({ onSuccess }: { onSuccess?: () => void }) {
   const { updateResumeData } = useContextFormData();
+  const { user } = useAuth();
+
+  console.log(user);
 
   const {
     register,

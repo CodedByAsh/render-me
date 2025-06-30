@@ -6,7 +6,7 @@ import { ResumeInfo } from "@/lib/types";
 import React, { createContext, useContext } from "react";
 
 type FormDataContextType = {
-  resumeData: ResumeInfo | null;
+  userPersonalInfo: ResumeInfo | null;
   updateResumeData: (data: ResumeInfo) => void;
   loading: boolean;
 };
@@ -22,10 +22,14 @@ export const FormDataProvider = ({
 }) => {
   const { user } = useAuth();
   if (!user) return null;
-  const { resumeData, updateResumeData, loading } = useResumeData(user!.uid);
+  const { userPersonalInfo, updateResumeData, loading } = useResumeData(
+    user!.uid
+  );
 
   return (
-    <FormDataContext.Provider value={{ resumeData, updateResumeData, loading }}>
+    <FormDataContext.Provider
+      value={{ userPersonalInfo, updateResumeData, loading }}
+    >
       {children}
     </FormDataContext.Provider>
   );
