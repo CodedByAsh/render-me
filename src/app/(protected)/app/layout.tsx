@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import RequireAuth from "@/components/RequireAuth";
-import { FormDataProvider } from "@/context/formDataContext";
 
 export default function ProtectedAppLayout({
   children,
@@ -10,7 +9,7 @@ export default function ProtectedAppLayout({
   return (
     <RequireAuth>
       <Header />
-      <FormDataProvider>{children}</FormDataProvider>
+      {children}
     </RequireAuth>
   );
 }

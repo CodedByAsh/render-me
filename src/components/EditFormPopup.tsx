@@ -10,10 +10,14 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 
-import ResumeForm from "./ResumeForm";
 import { Button } from "./ui/button";
 
-export default function EditFormPopup({ type }: { type: string }) {
+type EditFormProps = {
+  type: string;
+  children: React.ReactNode;
+};
+
+export default function EditFormPopup({ type, children }: EditFormProps) {
   const [open, setOpen] = useState(false);
 
   console.log(open);
@@ -39,7 +43,7 @@ export default function EditFormPopup({ type }: { type: string }) {
             footprint out there !
           </DialogDescription>
         </DialogHeader>
-        <ResumeForm onSuccess={() => setOpen(false)} />
+        {children}
       </DialogContent>
     </Dialog>
   );

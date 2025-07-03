@@ -1,26 +1,35 @@
 "use client";
 
-import { useContextFormData } from "@/context/formDataContext";
-import { ResumeInfo } from "@/lib/types";
-import React from "react";
+import { useResumeContext } from "@/context/ResumeContext";
+import { PersonalInfo } from "@/lib/types";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import Button from "./Button";
-import { useAuth } from "@/lib/authContext";
+import { Button } from "../ui/button";
 
-export default function ResumeForm({ onSuccess }: { onSuccess?: () => void }) {
-  const { updateResumeData } = useContextFormData();
-  const { user } = useAuth();
-
-  console.log(user);
+export default function PersonalInfoForm({
+  onSuccess,
+}: {
+  onSuccess?: () => void;
+}) {
+  const { resumeData, setPersonalInfo } = useResumeContext();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ResumeInfo>();
+    reset,
+  } = useForm<PersonalInfo>({
+    defaultValues: resumeData?.personalInfo,
+  });
 
-  const onSubmit = (formData: ResumeInfo) => {
-    updateResumeData(formData);
+  useEffect(() => {
+    if (resumeData?.personalInfo) {
+      reset(resumeData.personalInfo);
+    }
+  }, [resumeData?.personalInfo, reset]);
+
+  const onSubmit = (data: PersonalInfo) => {
+    setPersonalInfo(data);
     if (onSuccess) onSuccess();
   };
 

@@ -1,4 +1,4 @@
-export type ResumeInfo = {
+export type PersonalInfo = {
   name: string;
   email: string;
   contact: string;
@@ -19,4 +19,18 @@ export type ResumeSection = {
   id: string;
   type: "education" | "experience" | "skills";
   content: any;
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  link: string;
+  description: string;
+  image: string;
+};
+
+export type ResumeData = {
+  personalInfo: PersonalInfo;
+  projects: Project[];
+  aboutMe: string;
 };
