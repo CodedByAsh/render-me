@@ -40,12 +40,36 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
   }, [user]);
 
   //setter methods
-  const setPersonalInfo = (info: PersonalInfo) => {
+  const setPersonalInfo = async (info: PersonalInfo) => {
     setResumeData((prev) =>
       prev
         ? { ...prev, personalInfo: info }
         : { personalInfo: info, projects: [], aboutMe: "" }
     );
+
+    if (!user) {
+      console.error("User is not authenticated.");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/resume", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          uid: user.uid,
+          formData: { personalInfo: info },
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to set personal info");
+      }
+    } catch (error) {
+      console.error("Failed to set personal info:", error);
+    }
   };
 
   const setAboutMe = (about: string) => {
