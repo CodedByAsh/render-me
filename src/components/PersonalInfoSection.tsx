@@ -16,7 +16,7 @@ export default function PersonalInfoSection() {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
+    <div className="bg-white p-6 rounded-lg shadow-md w-[400px]">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold">Personal Information</h2>
         <Button

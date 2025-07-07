@@ -1,7 +1,13 @@
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
+import EducationSection from "@/components/EducationSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import ExpertiseSection from "@/components/ExpertiseSection";
+import HobbySection from "@/components/HobbySection";
 import PersonalInfoSection from "@/components/PersonalInfoSection";
 import PortfolioSection from "@/components/PortfolioSection";
+import SkillsSection from "@/components/SkillsSection";
+import SocialMediaSection from "@/components/SocailMediaSection";
 import React from "react";
 
 export default function page() {
@@ -16,6 +22,9 @@ export default function page() {
           className="rounded-full"
         />
         <PersonalInfoSection />
+        <EducationSection />
+        <SkillsSection />
+        <ExpertiseSection />
       </div>
       <div>
         <div className="flex items-center gap-20">
@@ -25,6 +34,16 @@ export default function page() {
 
         <div className="mt-6">
           <AboutSection />
+        </div>
+        <div className="mt-6">
+          <ExperienceSection />
+        </div>
+        <div className="mt-6">
+          <HobbySection />
+        </div>
+
+        <div className="mt-6">
+          <SocialMediaSection />
         </div>
       </div>
     </div>
