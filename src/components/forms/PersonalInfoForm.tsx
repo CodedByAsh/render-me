@@ -7,9 +7,9 @@ import { useForm } from "react-hook-form";
 import { Button } from "../ui/button";
 
 export default function PersonalInfoForm({
-  onSuccess,
+  setIsModalOpen,
 }: {
-  onSuccess?: () => void;
+  setIsModalOpen: (open: boolean) => void;
 }) {
   const { resumeData, setPersonalInfo } = useResumeContext();
 
@@ -19,52 +19,121 @@ export default function PersonalInfoForm({
     formState: { errors },
     reset,
   } = useForm<PersonalInfo>({
-    defaultValues: resumeData?.personalInfo,
+    defaultValues: resumeData?.personalInfo || {
+      name: "",
+      email: "",
+      contact: "",
+    },
   });
 
+  // Update form when resumeData changes
   useEffect(() => {
     if (resumeData?.personalInfo) {
       reset(resumeData.personalInfo);
     }
   }, [resumeData?.personalInfo, reset]);
 
-  const onSubmit = (data: PersonalInfo) => {
-    setPersonalInfo(data);
-    if (onSuccess) onSuccess();
+  const onSubmit = async (data: PersonalInfo) => {
+    await setPersonalInfo(data);
+    setIsModalOpen(false);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    if (resumeData?.personalInfo) {
+      reset(resumeData.personalInfo);
+    }
   };
 
   return (
-    <div>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2 ">
-        <label htmlFor="name">Name</label>
-        <input
-          {...register("name", { required: true })}
-          type="text"
-          className="border border-gray-300 rounded-md p-2"
-        />
-        {errors.name && <span className="text-red-500">Name is required</span>}
-        <label htmlFor="email">Email</label>
-        <input
-          {...register("email", { required: true })}
-          type="email"
-          className="border border-gray-300 rounded-md p-2"
-        />
-        {errors.email && (
-          <span className="text-red-500">Email is required</span>
-        )}
-        <label htmlFor="contact">Contact Number</label>
-        <input
-          {...register("contact", { required: true })}
-          type="tel"
-          className="border border-gray-300 rounded-md p-2"
-        />
-        <Button
-          type="submit"
-          className="bg-black text-white py-4 px-12 rounded-xl"
+    <>
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="text-lg font-semibold">Edit Personal Information</h3>
+        <button
+          onClick={closeModal}
+          className="text-gray-500 hover:text-gray-700"
         >
-          Save changes
-        </Button>
+          ✕
+        </button>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div>
+          <label
+            htmlFor="name"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Name
+          </label>
+          <input
+            {...register("name", { required: "Name is required" })}
+            type="text"
+            className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+          {errors.name && (
+            <span className="text-red-500 text-sm">{errors.name.message}</span>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Email
+          </label>
+          <input
+            {...register("email", {
+              required: "Email is required",
+              pattern: {
+                value: /^\S+@\S+$/i,
+                message: "Invalid email address",
+              },
+            })}
+            type="email"
+            className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+          {errors.email && (
+            <span className="text-red-500 text-sm">{errors.email.message}</span>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="contact"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Contact Number
+          </label>
+          <input
+            {...register("contact", {
+              required: "Contact number is required",
+            })}
+            type="tel"
+            className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+          {errors.contact && (
+            <span className="text-red-500 text-sm">
+              {errors.contact.message}
+            </span>
+          )}
+        </div>
+
+        <div className="flex gap-2 pt-4">
+          <Button
+            type="submit"
+            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1"
+          >
+            Save Changes
+          </Button>
+          <Button
+            type="button"
+            onClick={closeModal}
+            className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded flex-1"
+          >
+            Cancel
+          </Button>
+        </div>
       </form>
-    </div>
+    </>
   );
 }
