@@ -1,22 +1,76 @@
-export type ResumeInfo = {
+export type PersonalInfo = {
   name: string;
   email: string;
   contact: string;
 };
 
-export type Resume = {
-  id: string;
-  userId: string;
-  title: string;
-  isPublic: boolean;
-  publicSlug: string;
-  sections: ResumeSection[];
-  createdAt: string;
-  updatedAt: string;
+export type Education = {
+  school: string;
+  degree: string;
+  startDate: string; // ISO string or "YYYY-MM"
+  endDate?: string; // Optional for ongoing
 };
 
-export type ResumeSection = {
-  id: string;
-  type: "education" | "experience" | "skills";
-  content: any;
+export type Experience = {
+  company: string;
+  position: string;
+  startDate: string;
+  endDate?: string;
+  description?: string;
+};
+
+export type Project = {
+  name: string;
+  description: string;
+  link?: string;
+  technologies?: string[];
+};
+
+export type Skill = string;
+
+export type SocialMedia = {
+  platform: string;
+  url: string;
+};
+
+export type Contact = {
+  phone: string;
+  email: string;
+  address?: string;
+};
+
+export type Portfolio = {
+  name: string;
+  creator: string;
+  link: string;
+};
+
+export type About = {
+  summary: string;
+};
+
+export type Expertise = {
+  logo: string; // URL to the logo image
+  area: string;
+  level: "Beginner" | "Intermediate" | "Advanced" | "Expert";
+};
+
+export type Hobby = {
+  name: string;
+  description?: string;
+};
+
+// Main ResumeData type (expand as you add forms)
+export type ResumeData = {
+  personalInfo: PersonalInfo;
+  education?: Education[];
+  experience?: Experience[];
+  projects?: Project[];
+  skills?: Skill[];
+  socialMedia?: SocialMedia[];
+  contact?: Contact;
+  portfolio?: Portfolio;
+  about?: About;
+  expertise?: Expertise[];
+  hobbies?: Hobby[];
 };
