@@ -26,7 +26,11 @@ export type Project = {
   technologies?: string[];
 };
 
-export type Skill = string;
+export type Skill = {
+  image: string; 
+  title: string;
+  level: number
+};
 
 export type SocialMedia = {
   platform: string;

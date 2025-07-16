@@ -4,49 +4,63 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import SkillsForm from "./forms/SkillsForm";
+import { Plus } from "lucide-react";
 
 export default function SkillsSection() {
-  const { resumeData } = useResumeContext();
+  const { resumeData, setSkills } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
+
 
   const openModal = () => setIsModalOpen(true);
 
   const skills = resumeData?.skills || [];
 
-  return (
-    <div className="bg-white p-6 rounded-lg shadow-md w-[400px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Skills</h2>
-        <Button
-          onClick={openModal}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          Edit
-        </Button>
-      </div>
-      {skills.length > 0 ? (
-        <ul className="flex flex-wrap gap-2">
-          {skills.map((skill, idx) => (
-            <li
-              key={idx}
-              className="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm"
-            >
-              {skill}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="text-gray-500">No skills added yet.</div>
-      )}
+  const deleteSkill = async (index: number) => {
+    const updatedSkills = skills.filter((_, idx) => idx !== index);
+    await setSkills(updatedSkills);
+  };
 
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-            <SkillsForm setIsModalOpen={setIsModalOpen} />
-          </div>
-        </div>
-      )}
+  return (
+ <div className="w-[400px]">
+  <div className="flex justify-between items-center mb-4">
+  <h2 className="font-bold text-2xl">Skills</h2>
+    <button className=" bg-[#EEE9E3] p-1 rounded-full" onClick={() => setIsModalOpen(true)}>
+      <Plus size={22} />
+    </button>
     </div>
-  );
-}
+  <div className="bg-[#EEE9E3] p-3 rounded-2xl group relative">
+
+
+{resumeData?.skills?.length ? (
+  resumeData.skills.map((data, arrayIndex) => (
+    <div
+      key={arrayIndex}
+      className="flex items-center space-x-4 pl-4 space-y-1 mb-4 relative group"
+    >
+      <img src={data.image} alt={data.title} className="w-4 h-4 rounded-full" />
+      <h3 className="text-xl font-semibold">Figma</h3>
+      <p className="text-md">80%</p>
+      <button
+        onClick={() => deleteSkill(arrayIndex)}
+        className="hidden group-hover:flex absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded shadow"
+      >
+        Delete
+      </button>
+
+    </div>
+  ))
+) : (
+  <div className="text-gray-500">No education information added yet.</div>
+)}
+    {/* EditModal */}
+    {isModalOpen && (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+          <SkillsForm setIsModalOpen={setIsModalOpen} />
+        </div>
+      </div>
+    )}
+    
+  </div>
+</div>
+  )};

@@ -29,13 +29,16 @@ export default function EducationSection() {
 
   return (
 <div className="w-[400px]">
-  <h2 className="font-bold text-2xl mb-4">Education</h2>
+  <div className="flex justify-between items-center mb-4">
+  <h2 className="font-bold text-2xl">Education</h2>
+    <button className=" bg-[#EEE9E3] p-1 rounded-full" onClick={openAddModal}>
+      <Plus size={22} />
+    </button>
+
+  </div>
   <div className="bg-[#EEE9E3] p-3 rounded-2xl group relative">
     {/* Edit button, hidden by default, shown on hover */}
 
-    <button className="bottom-3 right-3 absolute bg-white p-1 rounded-full" onClick={openAddModal}>
-      <Plus size={16} />
-    </button>
 {resumeData?.education?.length ? (
   resumeData.education.map((data, arrayIndex) => (
     <div
