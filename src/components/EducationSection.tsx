@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
@@ -8,59 +9,65 @@ import EducationForm from "./forms/EducationForm";
 export default function EducationSection() {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAddMode, setIsAddMode] = useState(false);
+  const [editIndex, setEditIndex] = useState<number | null>(null);
 
-  const openModal = () => setIsModalOpen(true);
 
-  const education =
-    resumeData?.education && resumeData.education.length > 0
-      ? resumeData.education[0]
-      : null;
+  const openEditModal = (index: number) => {
+    setEditIndex(index);
+    setIsAddMode(false);
+    setIsModalOpen(true);
+  };
+
+  const openAddModal = () => {
+    setEditIndex(null);
+    setIsAddMode(true);
+    setIsModalOpen(true);
+  };
+
+
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md w-[400px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Education</h2>
-        <div>
-          <span className="ml-2 text-gray-900">2020</span>
-          {/* {education.endDate && ( */}
+<div className="w-[400px]">
+  <h2 className="font-bold text-2xl mb-4">Education</h2>
+  <div className="bg-[#EEE9E3] p-3 rounded-2xl group relative">
+    {/* Edit button, hidden by default, shown on hover */}
 
-          <span className="ml-2 text-gray-900">- 2024</span>
-
-          {/* )} */}
-        </div>
-
-        <Button
-          onClick={openModal}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          Edit
-        </Button>
+    <button className="bottom-3 right-3 absolute bg-white p-1 rounded-full" onClick={openAddModal}>
+      <Plus size={16} />
+    </button>
+{resumeData?.education?.length ? (
+  resumeData.education.map((data, arrayIndex) => (
+    <div
+      key={arrayIndex}
+      className="border-l-2 border-[#D6DB26] pl-4 space-y-1 mb-4 relative group"
+    >
+      <div className="bg-[#D6DB26] w-25 p-1 rounded-2xl text-center text-sm">
+        {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : ""}
       </div>
-      {/* {education ? ( */}
-      <div className="space-y-2">
-        <div>
-          <span className="font-medium text-gray-700">School:</span>
-          <span className="ml-2 text-gray-900">Trinityhouse High</span>
-        </div>
-        <div>
-          <span className="font-medium text-gray-700">Degree:</span>
-          <span className="ml-2 text-gray-900">
-            Matric Certificate Bacherlors Degree
-          </span>
-        </div>
-      </div>
-      {/* ) : ( */}
-      {/* <div className="text-gray-500">No education information added yet.</div> */}
-      {/* )} */}
-
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-            <EducationForm setIsModalOpen={setIsModalOpen} />
-          </div>
-        </div>
-      )}
+      <h3 className="text-xl font-semibold">{data.school}</h3>
+      <p className="text-md">{data.degree}</p>
+      {/* Edit button for each degree */}
+      <button
+        onClick={() => openEditModal(arrayIndex)}
+        className="hidden group-hover:flex absolute top-2 right-2 bg-accent text-black px-2 py-1 rounded shadow"
+      >
+        Edit
+      </button>
     </div>
-  );
-}
+  ))
+) : (
+  <div className="text-gray-500">No education information added yet.</div>
+)}
+    {/* EditModal */}
+    {isModalOpen && (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+          <EducationForm setIsModalOpen={setIsModalOpen} isAddMode={isAddMode} editIndex={editIndex}/>
+        </div>
+      </div>
+    )}
+    
+  </div>
+</div>
+  )};
