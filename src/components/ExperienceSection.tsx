@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import ExperienceForm from "./forms/ExperienceForm";
+import { Plus } from "lucide-react";
 
 export default function ExperienceSection() {
   const { resumeData } = useResumeContext();
@@ -17,20 +18,23 @@ export default function ExperienceSection() {
       : null;
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md w-[700px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Experience</h2>
-        <Button
-          onClick={openModal}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          Edit
-        </Button>
-      </div>
+     <div className="">
+       <div className="flex justify-between items-center mb-6 ">
+         <h2 className="font-bold text-2xl">Experience</h2>
+         <button
+           className="bg-[#EEE9E3] p-1 rounded-full"
+           onClick={openModal}
+         >
+           <Plus size={20} />
+         </button>
+       </div>
       {/* {experience ? ( */}
+      <div className="bg-[#EEE9E3] p-4 rounded-2xl space-y-4 w-[700px]">
       <div className="space-y-2">
-        <div>
-          <span className="font-medium text-gray-700">Junior WebDeveloper</span>
+        <div className="flex items-center justify-around gap-2">
+          <span className="font-medium text-gray-700 ">Junior WebDeveloper</span>
+          <img src={experience?.CompanyLogo} alt={`${experience?.company} logo`} className="w-12 h-10" />
+          <div className=" px-4 py-1 bg-[#D6DB26] rounded-2xl "><span>Jan 2025 - Present</span></div>
         </div>
         <div>
           <span className="font-medium text-gray-700">DBS Technology</span>
@@ -51,6 +55,7 @@ export default function ExperienceSection() {
             farm-to-table, flannel selfies street art.
           </span>
         </div>
+      </div>
         {/* )} */}
       </div>
       {/* ) : ( */}

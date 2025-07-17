@@ -14,6 +14,7 @@ export type Education = {
 export type Experience = {
   company: string;
   position: string;
+  CompanyLogo?: string; // URL to the company logo
   startDate: string;
   endDate?: string;
   description?: string;
