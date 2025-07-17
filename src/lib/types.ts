@@ -56,7 +56,7 @@ export type About = {
 export type Expertise = {
   logo: string; // URL to the logo image
   area: string;
-  level: "Beginner" | "Intermediate" | "Advanced" | "Expert";
+  level: number;
 };
 
 export type Hobby = {

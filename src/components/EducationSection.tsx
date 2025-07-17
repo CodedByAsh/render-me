@@ -41,22 +41,34 @@ export default function EducationSection() {
 
 {resumeData?.education?.length ? (
   resumeData.education.map((data, arrayIndex) => (
+    <div>
     <div
       key={arrayIndex}
-      className="border-l-2 border-[#D6DB26] pl-4 space-y-1 mb-4 relative group"
+      className="border-l-2 border-[#D6DB26] pl-4 space-y-1 mb-4"
     >
+      <div className="flex items-center justify-between">
+        <div>
       <div className="bg-[#D6DB26] w-25 p-1 rounded-2xl text-center text-sm">
         {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : ""}
       </div>
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
-      {/* Edit button for each degree */}
+        </div>
+        <div>
       <button
         onClick={() => openEditModal(arrayIndex)}
-        className="hidden group-hover:flex absolute top-2 right-2 bg-accent text-black px-2 py-1 rounded shadow"
+        className="flex  bg-white text-black px-3 py-1 rounded-xl shadow"
       >
         Edit
       </button>
+
+        </div>
+      </div>
+
+
+    </div>
+    
+      {/* Edit button for each degree */}
     </div>
   ))
 ) : (

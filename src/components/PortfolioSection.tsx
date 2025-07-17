@@ -25,8 +25,7 @@ export default function PortfolioSection() {
         </Button>
       </div>
 
-      {/* Display Current Data */}
-      {/* {portfolio ? ( */}
+
       <div className="space-y-3">
         <div>
           <span className="font-medium text-gray-700">CodedByAsh.co.za</span>

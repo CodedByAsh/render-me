@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import SkillsForm from "./forms/SkillsForm";
-import { Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 export default function SkillsSection() {
   const { resumeData, setSkills } = useResumeContext();
@@ -35,22 +35,33 @@ export default function SkillsSection() {
   resumeData.skills.map((data, arrayIndex) => (
     <div
       key={arrayIndex}
-      className="flex items-center space-x-4 pl-4 space-y-1 mb-4 relative group"
+      className="flex items-center mb-8"
     >
-      <img src={data.image} alt={data.title} className="w-4 h-4 rounded-full" />
-      <h3 className="text-xl font-semibold">Figma</h3>
-      <p className="text-md">80%</p>
+      {/* Skill Icon */}
+      <img src={data.image} alt={data.title} className="w-8 h-8 rounded" />
+      {/* Skill Title Centered */}
+      <span className="flex-1 text-center font-semibold text-gray-800">{data.title}</span>
+      {/* Percentage Bar */}
+      <div className="flex items-center gap-2 w-48">
+        <div className="w-full h-5 bg-gray-300 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-[#D6DB26] rounded-full"
+            style={{ width: `${data.level}%` }}
+          ></div>
+        </div>
+      </div>
+      {/* Delete Button */}
       <button
         onClick={() => deleteSkill(arrayIndex)}
-        className="hidden group-hover:flex absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded shadow"
+        className="flex items-center justify-center bg-white text-black rounded-full shadow w-8 h-8 ml-2"
+        title="Delete skill"
       >
-        Delete
+        <Minus size={18} />
       </button>
-
     </div>
   ))
 ) : (
-  <div className="text-gray-500">No education information added yet.</div>
+  <div className="text-gray-500">No skills information added yet.</div>
 )}
     {/* EditModal */}
     {isModalOpen && (
