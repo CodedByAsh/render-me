@@ -14,10 +14,10 @@ export default function SocialMediaForm({
   const { resumeData, setSocialMedia } = useResumeContext();
 
   // We'll just edit the first social media entry for simplicity.
-  const initial =
-    resumeData?.socialMedia && resumeData.socialMedia.length > 0
-      ? resumeData.socialMedia[0]
-      : { platform: "", url: "" };
+  const initial = {
+    image: "",
+    url: "",
+  };
 
   const {
     register,
@@ -30,24 +30,23 @@ export default function SocialMediaForm({
 
   useEffect(() => {
     if (resumeData?.socialMedia && resumeData.socialMedia.length > 0) {
-      reset(resumeData.socialMedia[0]);
+      reset({
+        image: "",
+        url: "",
+     });
     }
   }, [resumeData?.socialMedia, reset]);
 
   const onSubmit = async (data: SocialMedia) => {
     // Replace or add the first social media entry
-    const updated = resumeData?.socialMedia
-      ? [data, ...resumeData.socialMedia.slice(1)]
-      : [data];
-    await setSocialMedia(updated);
+   const updated = resumeData?.socialMedia ? [...resumeData.socialMedia, data] : [data];
+   await setSocialMedia(updated);
     setIsModalOpen(false);
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
-    if (resumeData?.socialMedia && resumeData.socialMedia.length > 0) {
-      reset(resumeData.socialMedia[0]);
-    }
+
   };
 
   return (
@@ -62,22 +61,7 @@ export default function SocialMediaForm({
         </button>
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Platform
-          </label>
-          <input
-            {...register("platform", { required: "Platform is required" })}
-            type="text"
-            className="w-full border border-gray-300 rounded-md p-2"
-            placeholder="e.g. Twitter, LinkedIn"
-          />
-          {errors.platform && (
-            <span className="text-red-500 text-sm">
-              {errors.platform.message}
-            </span>
-          )}
-        </div>
+       
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             URL
@@ -97,6 +81,23 @@ export default function SocialMediaForm({
           />
           {errors.url && (
             <span className="text-red-500 text-sm">{errors.url.message}</span>
+          )}
+        </div>
+                <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Platform Logo
+          </label>
+          <input
+            {...register("image", {
+              required: "image is required",
+              
+            })}
+            type="url"
+            className="w-full border border-gray-300 rounded-md p-2"
+            placeholder="Instagram"
+          />
+          {errors.image && (
+            <span className="text-red-500 text-sm">{errors.image.message}</span>
           )}
         </div>
         <div className="flex gap-2 pt-4">

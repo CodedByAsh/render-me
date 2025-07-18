@@ -10,12 +10,20 @@ export default function ExperienceSection() {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
 
-  const experience =
-    resumeData?.experience && resumeData.experience.length > 0
-      ? resumeData.experience[0]
-      : null;
+ const openModal = () => {
+
+  setIsModalOpen(true);
+};
+
+
+
+  function formatDate(dateStr?: string) {
+  if (!dateStr) return "Present";
+  const date = new Date(dateStr);
+  if (isNaN(date.getTime())) return "Present";
+  return date.toLocaleString("en-US", { month: "short", year: "numeric" });
+}
 
   return (
      <div className="">
@@ -28,39 +36,31 @@ export default function ExperienceSection() {
            <Plus size={20} />
          </button>
        </div>
-      {/* {experience ? ( */}
-      <div className="bg-[#EEE9E3] p-4 rounded-2xl space-y-4 w-[700px]">
-      <div className="space-y-2">
-        <div className="flex items-center justify-around gap-2">
-          <span className="font-medium text-gray-700 ">Junior WebDeveloper</span>
-          <img src={experience?.CompanyLogo} alt={`${experience?.company} logo`} className="w-12 h-10" />
-          <div className=" px-4 py-1 bg-[#D6DB26] rounded-2xl "><span>Jan 2025 - Present</span></div>
+{resumeData?.experience && resumeData.experience.length > 0 ? (
+  resumeData.experience.map((experience, index) => (
+    <div key={index} className="bg-[#EEE9E3] p-4 rounded-2xl space-y-4 w-[700px] mb-4">
+      <div>
+        <div className="flex items-center justify-around gap-18">
+          <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
+          <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />
+          <div className="px-4 py-1 bg-[#D6DB26] rounded-2xl">
+            <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>
+          </div>
         </div>
         <div>
-          <span className="font-medium text-gray-700">DBS Technology</span>
+          <span className="font-medium text-gray-700 text-md">{experience.company}</span>
         </div>
-        <div>
-          <span className="font-medium text-gray-700">2025</span>
-        </div>
-        {/* {experience.endDate && ( */}
-        <div>
-          <span className="font-medium text-gray-700">Present</span>
-        </div>
-        {/* )} */}
-        {/* {experience.description && ( */}
-        <div>
-          <span className="font-medium text-gray-700">
-            Tilde artisan ennui, poke banh mi roof party. Kombucha chillwave
-            vexillologist, lumbersexual irony bicycle rights. Portland echo park
-            farm-to-table, flannel selfies street art.
-          </span>
+        <div className="mt-4 font-normal">
+          <span className="text-gray-700">{experience.description}</span>
         </div>
       </div>
-        {/* )} */}
-      </div>
-      {/* ) : ( */}
-      {/* <div className="text-gray-500">No experience information added yet.</div> */}
-      {/* )} */}
+    </div>
+  ))
+) : (
+  <div className="text-gray-500">No experience available</div>
+)}
+
+
 
       {/* Modal */}
       {isModalOpen && (

@@ -7,7 +7,7 @@ import { Experience } from "@/lib/types";
 import { Button } from "../ui/button";
 
 export default function ExperienceForm({
-  setIsModalOpen,
+  setIsModalOpen, 
 }: {
   setIsModalOpen: (open: boolean) => void;
 }) {
@@ -34,20 +34,25 @@ export default function ExperienceForm({
     defaultValues: initial,
   });
 
-  useEffect(() => {
-    if (resumeData?.experience && resumeData.experience.length > 0) {
-      reset(resumeData.experience[0]);
-    }
-  }, [resumeData?.experience, reset]);
+// ExperienceForm.tsx
+useEffect(() => {
+    reset({
+      company: "",
+      position: "",
+      startDate: "",
+      endDate: "",
+      description: "",
+    });
+  
+}, [resumeData?.experience, reset]);
 
-  const onSubmit = async (data: Experience) => {
-    // Replace or add the first experience entry
-    const updated = resumeData?.experience
-      ? [data, ...resumeData.experience.slice(1)]
-      : [data];
-    await setExperience(updated);
-    setIsModalOpen(false);
-  };
+const onSubmit = async (data: Experience) => {
+  const updated = resumeData?.experience
+    ? [...resumeData.experience, data] // Add new experience to the end
+    : [data]; // If none exist, start array
+  await setExperience(updated);
+  setIsModalOpen(false);
+};
 
   const closeModal = () => {
     setIsModalOpen(false);

@@ -65,7 +65,7 @@ export default function PersonalInfoSection() {
         <button>Edit</button>
         <div className="py-1 bg-[#D6DB26] px-12 font-semibold text-sm mb-3 rounded-2xl">Senior Developer</div></div>
 
-      <h1 className="font-bold text-4xl text-center">Hello, I'm <br /> {resumeData?.personalInfo.name}</h1>
+      <h1 className="font-bold text-4xl text-left">Hello, I'm <br /> {resumeData?.personalInfo.name}</h1>
       </div>
     </div>
   );

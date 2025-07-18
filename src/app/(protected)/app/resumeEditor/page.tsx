@@ -13,7 +13,9 @@ import React from "react";
 export default function page() {
   return (
     <div className=" w-full flex justify-center items-center py-6 gap-10">
-      <div className="flex flex-col items-center gap-10">
+      <div className="flex flex-col items-center self-start gap-10">
+
+
         <img
           src="/Placehoder.png"
           alt="Placeholder"
@@ -21,6 +23,7 @@ export default function page() {
           height={150}
           className="rounded-full"
         />
+
         <PersonalInfoSection />
         <EducationSection />
         <SkillsSection />

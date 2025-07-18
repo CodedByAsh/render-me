@@ -34,7 +34,9 @@ export type Skill = {
 };
 
 export type SocialMedia = {
-  platform: string;
+
+
+  image: string; // URL to the platform's logo
   url: string;
 };
 
@@ -62,7 +64,7 @@ export type Expertise = {
 
 export type Hobby = {
   name: string;
-  description?: string;
+  icon?: string;
 };
 
 // Main ResumeData type (expand as you add forms)
