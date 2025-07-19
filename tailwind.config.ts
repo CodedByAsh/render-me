@@ -8,7 +8,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        accent: "#7DD2FC",
+        
+        accent: "#D6DB26",
         background: "#EEE9E3",
         offWhite: "#FFFCF3",
       },

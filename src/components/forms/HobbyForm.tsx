@@ -14,10 +14,7 @@ export default function HobbyForm({
   const { resumeData, setHobbies } = useResumeContext();
 
   // We'll just edit the first hobby entry for simplicity.
-  const initial =
-    resumeData?.hobbies && resumeData.hobbies.length > 0
-      ? resumeData.hobbies[0]
-      : { name: "", description: "" };
+  const initial = { name: "", description: "", icon: "" };
 
   const {
     register,
@@ -29,19 +26,18 @@ export default function HobbyForm({
   });
 
   useEffect(() => {
-    if (resumeData?.hobbies && resumeData.hobbies.length > 0) {
-      reset(resumeData.hobbies[0]);
-    }
+    reset(
+      
+    )
   }, [resumeData?.hobbies, reset]);
 
-  const onSubmit = async (data: Hobby) => {
-    // Replace or add the first hobby entry
-    const updated = resumeData?.hobbies
-      ? [data, ...resumeData.hobbies.slice(1)]
-      : [data];
-    await setHobbies(updated);
-    setIsModalOpen(false);
-  };
+const onSubmit = async (data: Hobby) => {
+  const updated = resumeData?.hobbies
+    ? [...resumeData.hobbies, data] // Add new hobby to the end
+    : [data]; // If none exist, start array
+  await setHobbies(updated);
+  setIsModalOpen(false);
+};
 
   const closeModal = () => {
     setIsModalOpen(false);
@@ -77,12 +73,12 @@ export default function HobbyForm({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Description
+            Icon
           </label>
-          <textarea
-            {...register("description")}
+          <input
+            {...register("icon")}
             className="w-full border border-gray-300 rounded-md p-2"
-            rows={3}
+
           />
         </div>
         <div className="flex gap-2 pt-4">

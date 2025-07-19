@@ -17,7 +17,7 @@ export default function ExpertiseForm({
   const initial =
     resumeData?.expertise && resumeData.expertise.length > 0
       ? resumeData.expertise[0]
-      : { logo: "", area: "", level: "Beginner" as const };
+      : { logo: "", area: "", level: 0 };
 
   const {
     register,
@@ -87,23 +87,25 @@ export default function ExpertiseForm({
             placeholder="https://example.com/logo.png"
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Level
-          </label>
-          <select
-            {...register("level", { required: "Level is required" })}
-            className="w-full border border-gray-300 rounded-md p-2"
-          >
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-            <option value="Expert">Expert</option>
-          </select>
-          {errors.level && (
-            <span className="text-red-500 text-sm">{errors.level.message}</span>
-          )}
-        </div>
+<div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Level (%)
+  </label>
+  <input
+    {...register("level", {
+      required: "Level is required",
+      min: { value: 0, message: "Minimum is 0" },
+      max: { value: 100, message: "Maximum is 100" },
+      valueAsNumber: true,
+    })}
+    type="number"
+    className="w-full border border-gray-300 rounded-md p-2"
+    placeholder="e.g. 80"
+  />
+  {errors.level && (
+    <span className="text-red-500 text-sm">{errors.level.message}</span>
+  )}
+</div>
         <div className="flex gap-2 pt-4">
           <Button
             type="submit"

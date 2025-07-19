@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import SocialMediaForm from "./forms/SocialMediaForm";
+import { Plus } from "lucide-react";
 
 export default function SocialMediaSection() {
   const { resumeData } = useResumeContext();
@@ -14,37 +15,37 @@ export default function SocialMediaSection() {
   const socialMedia = resumeData?.socialMedia || [];
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md w-[700px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Social Media</h2>
-        <Button
-          onClick={openModal}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          Edit
-        </Button>
-      </div>
-      {socialMedia.length > 0 ? (
-        <ul className="space-y-2">
-          {socialMedia.map((item, idx) => (
-            <li key={idx}>
-              <span className="font-medium text-gray-700">
-                {item.platform}:
-              </span>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-2 text-blue-600 underline"
-              >
-                {item.url}
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="text-gray-500">No social media links added yet.</div>
-      )}
+     <div className=" h-full">
+       <div className="flex justify-between items-center mb-6">
+         <h2 className="font-bold text-2xl">Social Media</h2>
+         <button
+           className="bg-[#EEE9E3]  p-1 rounded-full"
+           onClick={openModal}
+         >
+           <Plus size={22} />
+         </button>
+       </div>
+<div className="bg-[#EEE9E3] px-12 py-8 rounded-2xl ">
+  {socialMedia.length > 0 ? (
+    <div className="flex flex-col flex-wrap gap-8 justify-center items-start">
+      {socialMedia.map((item, index) => (
+        <div key={index} className="flex items-center space-y-2">
+          
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer" className="flex  gap-4"
+          >
+            <img src={item.image} alt={item.url} className="w-10 h-10 mb-1 rounded-xl" />
+            <h3 className="text-lg font-normal">{item.url}</h3>
+          </a>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p className="text-gray-500">No social media links added yet.</p>
+  )}
+</div>
 
       {/* Modal */}
       {isModalOpen && (

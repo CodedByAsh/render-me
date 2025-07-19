@@ -4,58 +4,63 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import ExperienceForm from "./forms/ExperienceForm";
+import { Plus } from "lucide-react";
 
 export default function ExperienceSection() {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
 
-  const experience =
-    resumeData?.experience && resumeData.experience.length > 0
-      ? resumeData.experience[0]
-      : null;
+ const openModal = () => {
+
+  setIsModalOpen(true);
+};
+
+
+
+  function formatDate(dateStr?: string) {
+  if (!dateStr) return "Present";
+  const date = new Date(dateStr);
+  if (isNaN(date.getTime())) return "Present";
+  return date.toLocaleString("en-US", { month: "short", year: "numeric" });
+}
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md w-[700px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Experience</h2>
-        <Button
-          onClick={openModal}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          Edit
-        </Button>
+     <div className="">
+       <div className="flex justify-between items-center mb-6 ">
+         <h2 className="font-bold text-2xl">Experience</h2>
+         <button
+           className="bg-[#EEE9E3] p-1 rounded-full"
+           onClick={openModal}
+         >
+           <Plus size={20} />
+         </button>
+       </div>
+{resumeData?.experience && resumeData.experience.length > 0 ? (
+  resumeData.experience.map((experience, index) => (
+    <div key={index} className="bg-[#EEE9E3] p-4 rounded-2xl space-y-4 w-[700px] mb-4">
+      <div>
+        <div className="flex items-center justify-around gap-18">
+          <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
+          <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />
+          <div className="px-4 py-1 bg-[#D6DB26] rounded-2xl">
+            <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>
+          </div>
+        </div>
+        <div>
+          <span className="font-medium text-gray-700 text-md">{experience.company}</span>
+        </div>
+        <div className="mt-4 font-normal">
+          <span className="text-gray-700">{experience.description}</span>
+        </div>
       </div>
-      {/* {experience ? ( */}
-      <div className="space-y-2">
-        <div>
-          <span className="font-medium text-gray-700">Junior WebDeveloper</span>
-        </div>
-        <div>
-          <span className="font-medium text-gray-700">DBS Technology</span>
-        </div>
-        <div>
-          <span className="font-medium text-gray-700">2025</span>
-        </div>
-        {/* {experience.endDate && ( */}
-        <div>
-          <span className="font-medium text-gray-700">Present</span>
-        </div>
-        {/* )} */}
-        {/* {experience.description && ( */}
-        <div>
-          <span className="font-medium text-gray-700">
-            Tilde artisan ennui, poke banh mi roof party. Kombucha chillwave
-            vexillologist, lumbersexual irony bicycle rights. Portland echo park
-            farm-to-table, flannel selfies street art.
-          </span>
-        </div>
-        {/* )} */}
-      </div>
-      {/* ) : ( */}
-      {/* <div className="text-gray-500">No experience information added yet.</div> */}
-      {/* )} */}
+    </div>
+  ))
+) : (
+  <div className="text-gray-500">No experience available</div>
+)}
+
+
 
       {/* Modal */}
       {isModalOpen && (

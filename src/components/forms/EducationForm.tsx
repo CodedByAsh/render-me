@@ -7,16 +7,18 @@ import { Education } from "@/lib/types";
 import { Button } from "../ui/button";
 
 export default function EducationForm({
-  setIsModalOpen,
+  setIsModalOpen, isAddMode, editIndex
 }: {
   setIsModalOpen: (open: boolean) => void;
+  isAddMode: boolean;
+  editIndex: number | null;
 }) {
   const { resumeData, setEducation } = useResumeContext();
 
-  // We'll just edit the first education entry for simplicity.
-  const initial =
-    resumeData?.education && resumeData.education.length > 0
-      ? resumeData.education[0]
+  const initialFormValue = isAddMode
+    ? { school: "", degree: "", startDate: "", endDate: "" }
+    : resumeData?.education && editIndex !== null
+      ? resumeData.education[editIndex]
       : { school: "", degree: "", startDate: "", endDate: "" };
 
   const {
@@ -25,20 +27,30 @@ export default function EducationForm({
     formState: { errors },
     reset,
   } = useForm<Education>({
-    defaultValues: initial,
+    defaultValues: initialFormValue,
   });
 
-  useEffect(() => {
-    if (resumeData?.education && resumeData.education.length > 0) {
-      reset(resumeData.education[0]);
-    }
-  }, [resumeData?.education, reset]);
 
+  // Use effect is setting the form values when button is clicked to the existing data if it is edit mode or empty if adding
+  useEffect(() => {
+    if(isAddMode){
+      reset({ school: "", degree: "", startDate: "", endDate: "" });
+    } else if (resumeData?.education && editIndex !== null) {
+      reset(resumeData.education[editIndex]);
+    }
+  }, [resumeData?.education, reset, isAddMode, editIndex]);
+  
   const onSubmit = async (data: Education) => {
-    // Replace or add the first education entry
-    const updated = resumeData?.education
-      ? [data, ...resumeData.education.slice(1)]
-      : [data];
+    let updated: Education[];
+    if (isAddMode) {
+      updated = resumeData?.education ? [...resumeData.education, data] : [data];
+    } else if (resumeData?.education && editIndex !== null) {
+      updated = resumeData.education.map((item, idx) =>
+        idx === editIndex ? data : item
+      );
+    } else {
+      updated = [data];
+    }
     await setEducation(updated);
     setIsModalOpen(false);
   };
@@ -53,7 +65,7 @@ export default function EducationForm({
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold">Edit Education</h3>
+        <h3 className="text-lg font-semibold">{isAddMode ? "Add to your" : "Edit your"} Education </h3>
         <button
           onClick={closeModal}
           className="text-gray-500 hover:text-gray-700"

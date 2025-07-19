@@ -14,6 +14,7 @@ export type Education = {
 export type Experience = {
   company: string;
   position: string;
+  CompanyLogo?: string; // URL to the company logo
   startDate: string;
   endDate?: string;
   description?: string;
@@ -26,10 +27,16 @@ export type Project = {
   technologies?: string[];
 };
 
-export type Skill = string;
+export type Skill = {
+  image: string; 
+  title: string;
+  level: number
+};
 
 export type SocialMedia = {
-  platform: string;
+
+
+  image: string; // URL to the platform's logo
   url: string;
 };
 
@@ -52,12 +59,12 @@ export type About = {
 export type Expertise = {
   logo: string; // URL to the logo image
   area: string;
-  level: "Beginner" | "Intermediate" | "Advanced" | "Expert";
+  level: number;
 };
 
 export type Hobby = {
   name: string;
-  description?: string;
+  icon?: string;
 };
 
 // Main ResumeData type (expand as you add forms)

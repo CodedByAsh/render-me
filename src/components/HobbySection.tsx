@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import HobbyForm from "./forms/HobbyForm";
+import { Plus } from "lucide-react";
 
 export default function HobbySection() {
   const { resumeData } = useResumeContext();
@@ -14,30 +15,31 @@ export default function HobbySection() {
   const hobbies = resumeData?.hobbies || [];
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md w-[700px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Hobbies</h2>
-        <Button
-          onClick={openModal}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          Edit
-        </Button>
-      </div>
-      {hobbies.length > 0 ? (
-        <ul className="space-y-2">
-          {hobbies.map((hobby, idx) => (
-            <li key={idx}>
-              <span className="font-medium text-gray-700">{hobby.name}</span>
-              {hobby.description && (
-                <span className="ml-2 text-gray-900">{hobby.description}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="text-gray-500">No hobbies added yet.</div>
-      )}
+
+     <div className=" h-full">
+       <div className="flex justify-between items-center mb-6">
+         <h2 className="font-bold text-2xl">Hobbies & Interests</h2>
+         <button
+           className="bg-[#EEE9E3]  p-1 rounded-full"
+           onClick={openModal}
+         >
+           <Plus size={22} />
+         </button>
+       </div>
+<div className="bg-[#EEE9E3] px-12 py-8 rounded-2xl ">
+  {hobbies.length > 0 ? (
+    <div className="flex flex-wrap gap-8 justify-center">
+      {hobbies.map((hobby, index) => (
+        <div key={index} className="flex flex-col items-center space-y-2">
+          <img src={hobby.icon} alt={hobby.name} className="w-15 h-15 p-2 bg-[#D6DB26] rounded-full"/>
+          <h3 className="text-lg font-normal">{hobby.name}</h3>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p className="text-gray-500">No hobbies added yet.</p>
+  )}
+</div>
 
       {/* Modal */}
       {isModalOpen && (
