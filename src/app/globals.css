@@ -1,2 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+ 
+@theme {
+ --color-accent: #FEE12B;
+ --color-background: #eee9e3;
+ --color-off-white: #fffcf3;
+}

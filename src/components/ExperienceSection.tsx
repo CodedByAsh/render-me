@@ -43,7 +43,7 @@ export default function ExperienceSection() {
         <div className="flex items-center justify-around gap-18">
           <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
           <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />
-          <div className="px-4 py-1 bg-[#D6DB26] rounded-2xl">
+          <div className="px-4 py-1 bg-accent rounded-2xl">
             <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>
           </div>
         </div>

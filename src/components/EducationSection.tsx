@@ -44,11 +44,11 @@ export default function EducationSection() {
     <div>
     <div
       key={arrayIndex}
-      className="border-l-2 border-[#D6DB26] pl-4 space-y-1 mb-4"
+      className="border-l-2 border-accent pl-4 space-y-1 mb-4"
     >
       <div className="flex items-center justify-between">
         <div>
-      <div className="bg-[#D6DB26] w-25 p-1 rounded-2xl text-center text-sm">
+      <div className="bg-accent w-25 p-1 rounded-2xl text-center text-sm">
         {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : ""}
       </div>
       <h3 className="text-xl font-semibold">{data.school}</h3>

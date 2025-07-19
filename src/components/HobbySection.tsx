@@ -31,7 +31,7 @@ export default function HobbySection() {
     <div className="flex flex-wrap gap-8 justify-center">
       {hobbies.map((hobby, index) => (
         <div key={index} className="flex flex-col items-center space-y-2">
-          <img src={hobby.icon} alt={hobby.name} className="w-15 h-15 p-2 bg-[#D6DB26] rounded-full"/>
+          <img src={hobby.icon} alt={hobby.name} className="w-15 h-15 p-2 bg-accent rounded-full"/>
           <h3 className="text-lg font-normal">{hobby.name}</h3>
         </div>
       ))}

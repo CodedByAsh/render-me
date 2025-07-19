@@ -63,7 +63,7 @@ export default function PersonalInfoSection() {
       <div className="flex flex-col items-center justify-center mb-4 w-[400px]">
         <div className="flex items-center justify-center gap-6">
         <button>Edit</button>
-        <div className="py-1 bg-[#D6DB26] px-12 font-semibold text-sm mb-3 rounded-2xl">Senior Developer</div></div>
+        <div className="py-1 bg-accent px-12 font-semibold text-sm mb-3 rounded-2xl">Senior Developer</div></div>
 
       <h1 className="font-bold text-4xl text-left">Hello, I'm <br /> {resumeData?.personalInfo.name}</h1>
       </div>

@@ -43,7 +43,7 @@ export default function ExpertiseSection() {
               <div className="flex items-center gap-2 w-48">
                 <div className="w-full h-5 bg-gray-300 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#D6DB26] rounded-full"
+            className="h-full bg-accent rounded-full"
             style={{ width: `${data.level}%` }}
           ></div>
                 </div>

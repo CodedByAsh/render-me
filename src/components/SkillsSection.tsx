@@ -42,10 +42,10 @@ export default function SkillsSection() {
       {/* Skill Title Centered */}
       <span className="flex-1 text-center font-semibold text-gray-800">{data.title}</span>
       {/* Percentage Bar */}
-      <div className="flex items-center gap-2 w-48">
-        <div className="w-full h-5 bg-gray-300 rounded-full overflow-hidden">
+      <div className="flex items-center gap-2 w-35">
+        <div className="w-full h-3 bg-gray-300 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#D6DB26] rounded-full"
+            className="h-full bg-accent rounded-full"
             style={{ width: `${data.level}%` }}
           ></div>
         </div>

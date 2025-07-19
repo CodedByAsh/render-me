@@ -29,17 +29,17 @@ export default function ContactSection() {
   <div className="space-y-3">
     <div className="flex items-center gap-6">
       {/* Phone Icon */}
-      <Phone size={30} className="text-[#D6DB26] bg-black rounded-full p-2" />
+      <Phone size={30} className="text-accent bg-black rounded-full p-2" />
       <span>{contact.phone}</span>
     </div>
     <div className="flex items-center gap-6">
       {/* Email Icon */}
-      <Mail size={30} className="text-[#D6DB26] bg-black rounded-full p-2" />
+      <Mail size={30} className="text-accent bg-black rounded-full p-2" />
       <span >{contact.email}</span>
     </div>
     <div className="flex items-center gap-6">
       {/* Location Icon */}
-      <MapPin size={30} className="text-[#D6DB26] bg-black rounded-full p-2" />
+      <MapPin size={30} className="text-accent bg-black rounded-full p-2" />
       <span>{contact.address ? contact.address : "South Africa"}</span>
     </div>
   </div>
