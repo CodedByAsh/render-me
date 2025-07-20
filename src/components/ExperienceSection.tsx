@@ -30,7 +30,7 @@ export default function ExperienceSection() {
        <div className="flex justify-between items-center mb-6 ">
          <h2 className="font-bold text-2xl">Experience</h2>
          <button
-           className="bg-[#EEE9E3] p-1 rounded-full"
+           className="bg-background p-1 rounded-full"
            onClick={openModal}
          >
            <Plus size={20} />
@@ -38,7 +38,7 @@ export default function ExperienceSection() {
        </div>
 {resumeData?.experience && resumeData.experience.length > 0 ? (
   resumeData.experience.map((experience, index) => (
-    <div key={index} className="bg-[#EEE9E3] p-4 rounded-2xl space-y-4 w-[700px] mb-4">
+    <div key={index} className="bg-background p-4 rounded-2xl space-y-4 w-[700px] mb-4">
       <div>
         <div className="flex items-center justify-around gap-18">
           <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>

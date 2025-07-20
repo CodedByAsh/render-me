@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, SquarePen } from "lucide-react";
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
@@ -31,12 +31,12 @@ export default function EducationSection() {
 <div className="w-[400px]">
   <div className="flex justify-between items-center mb-4">
   <h2 className="font-bold text-2xl">Education</h2>
-    <button className=" bg-[#EEE9E3] p-1 rounded-full" onClick={openAddModal}>
+    <button className=" bg-background p-1 rounded-full" onClick={openAddModal}>
       <Plus size={22} />
     </button>
 
   </div>
-  <div className="bg-[#EEE9E3] p-3 rounded-2xl group relative">
+  <div className="bg-background p-3 rounded-2xl group relative">
     {/* Edit button, hidden by default, shown on hover */}
 
 {resumeData?.education?.length ? (
@@ -57,9 +57,9 @@ export default function EducationSection() {
         <div>
       <button
         onClick={() => openEditModal(arrayIndex)}
-        className="flex  bg-white text-black px-3 py-1 rounded-xl shadow"
+        className=" text-black mr-2 hover:text-accent transition duration-200"
       >
-        Edit
+        <SquarePen />
       </button>
 
         </div>

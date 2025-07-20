@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Plus } from "lucide-react";
+import { Plus, SquarePen } from "lucide-react";
 import PortfolioForm from "./forms/PortfolioForm";
 
 export default function PortfolioSection() {
@@ -18,16 +18,16 @@ export default function PortfolioSection() {
       <div className="flex justify-between items-center mb-10">
         <h2 className="font-bold text-2xl">Portfolio</h2>
         <button
-          className="bg-[#EEE9E3] px-4 py-1 rounded-full"
+          className="text-black mr-2 hover:text-accent transition duration-200"
           onClick={openModal}
         >
-          Edit
+          <SquarePen />
         </button>
       </div>
     {portfolio ? (      <div className="space-y-1">
         <h3 className="text-xl font-bold">{portfolio.name}</h3>
         <p className="text-gray-600">{portfolio.creator}</p>
-        <a href={portfolio.link} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline break-all">
+        <a href={portfolio.link} target="_blank" rel="noopener noreferrer" className="text-accent underline break-all">
           {portfolio.link}
         </a>
       </div>) : (

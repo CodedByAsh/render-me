@@ -20,13 +20,13 @@ export default function HobbySection() {
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Hobbies & Interests</h2>
          <button
-           className="bg-[#EEE9E3]  p-1 rounded-full"
+           className="bg-background  p-1 rounded-full"
            onClick={openModal}
          >
            <Plus size={22} />
          </button>
        </div>
-<div className="bg-[#EEE9E3] px-12 py-8 rounded-2xl ">
+<div className="bg-background px-12 py-8 rounded-2xl ">
   {hobbies.length > 0 ? (
     <div className="flex flex-wrap gap-8 justify-center">
       {hobbies.map((hobby, index) => (

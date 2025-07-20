@@ -22,13 +22,13 @@ export default function ExpertiseSection() {
       <div className="flex justify-between items-center mb-4">
         <h2 className="font-bold text-2xl">Expertise</h2>
         <button
-          className="bg-[#EEE9E3] p-1 rounded-full"
+          className="bg-background p-1 rounded-full"
           onClick={() => setIsModalOpen(true)}
         >
           <Plus size={22} />
         </button>
       </div>
-      <div className="bg-[#EEE9E3] p-3 rounded-2xl relative">
+      <div className="bg-background p-3 rounded-2xl relative">
         {expertiseList.length ? (
           expertiseList.map((data, arrayIndex) => (
             <div

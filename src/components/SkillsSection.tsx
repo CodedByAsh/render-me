@@ -24,11 +24,11 @@ export default function SkillsSection() {
  <div className="w-[400px]">
   <div className="flex justify-between items-center mb-4">
   <h2 className="font-bold text-2xl">Skills</h2>
-    <button className=" bg-[#EEE9E3] p-1 rounded-full" onClick={() => setIsModalOpen(true)}>
+    <button className=" bg-background p-1 rounded-full" onClick={() => setIsModalOpen(true)}>
       <Plus size={22} />
     </button>
     </div>
-  <div className="bg-[#EEE9E3] p-3 rounded-2xl group relative">
+  <div className="bg-background p-3 rounded-2xl group relative">
 
 
 {resumeData?.skills?.length ? (

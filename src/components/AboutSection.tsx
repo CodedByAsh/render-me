@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import AboutForm from "./forms/AboutForm";
+import { SquarePen } from "lucide-react";
 
 export default function AboutSection() {
   const { resumeData } = useResumeContext();
@@ -18,15 +19,15 @@ export default function AboutSection() {
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Profile</h2>
          <button
-           className="bg-[#EEE9E3] px-4 py-1 rounded-full"
+           className="text-black mr-2 hover:text-accent transition duration-200"
            onClick={openModal}
          >
-           Edit
+           <SquarePen />
          </button>
        </div>
       {/* Display Current Data */}
       {/* {about?.summary ? ( */}
-      <div className="bg-[#EEE9E3] w-[700px] p-4 rounded-2xl space-y-4">
+      <div className="bg-background w-[700px] p-4 rounded-2xl space-y-4">
       <p className="text-gray-900">
         Even before brunch was cool, I was crafting code with artisan precision
         and sipping single-origin coffee. Fueled by creativity and a love for

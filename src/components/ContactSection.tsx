@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import ContactForm from "./forms/ContactForm";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, SquarePen } from "lucide-react";
 
 export default function ContactSection() {
   const { resumeData } = useResumeContext();
@@ -19,10 +19,10 @@ export default function ContactSection() {
        <div className="flex justify-between items-center mb-10">
          <h2 className="font-bold text-2xl">Contact</h2>
          <button
-           className="bg-[#EEE9E3] px-4 py-1 rounded-full"
+           className="text-black mr-2 hover:text-accent transition duration-200"
            onClick={openModal}
          >
-           Edit
+           <SquarePen />
          </button>
        </div>
 {contact ? (

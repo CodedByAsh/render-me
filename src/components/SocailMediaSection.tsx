@@ -19,13 +19,13 @@ export default function SocialMediaSection() {
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Social Media</h2>
          <button
-           className="bg-[#EEE9E3]  p-1 rounded-full"
+           className="bg-background  p-1 rounded-full"
            onClick={openModal}
          >
            <Plus size={22} />
          </button>
        </div>
-<div className="bg-[#EEE9E3] px-12 py-8 rounded-2xl ">
+<div className="bg-background px-12 py-8 rounded-2xl ">
   {socialMedia.length > 0 ? (
     <div className="flex flex-col flex-wrap gap-8 justify-center items-start">
       {socialMedia.map((item, index) => (
