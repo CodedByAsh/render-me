@@ -1,13 +1,16 @@
 "use client";
 
-import { Plus, SquarePen } from "lucide-react";
+import { Plus, SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "./ui/button";
+
 import EducationForm from "./forms/EducationForm";
+import { handleDeleted } from "@/lib/utils";
 
 export default function EducationSection() {
-  const { resumeData } = useResumeContext();
+
+  
+  const { resumeData, setEducation } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddMode, setIsAddMode] = useState(false);
   const [editIndex, setEditIndex] = useState<number | null>(null);
@@ -37,7 +40,7 @@ export default function EducationSection() {
 
   </div>
   <div className="bg-background p-3 rounded-2xl group relative">
-    {/* Edit button, hidden by default, shown on hover */}
+    
 
 {resumeData?.education?.length ? (
   resumeData.education.map((data, arrayIndex) => (
@@ -54,12 +57,15 @@ export default function EducationSection() {
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
         </div>
-        <div>
+        <div className="flex items-start gap-3">
       <button
         onClick={() => openEditModal(arrayIndex)}
         className=" text-black mr-2 hover:text-accent transition duration-200"
       >
         <SquarePen />
+      </button>
+      <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
+        <Trash2 />
       </button>
 
         </div>
@@ -68,7 +74,6 @@ export default function EducationSection() {
 
     </div>
     
-      {/* Edit button for each degree */}
     </div>
   ))
 ) : (
