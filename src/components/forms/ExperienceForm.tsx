@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Experience } from "@/lib/types";
 import { Button } from "../ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Calendar } from "../ui/calendar";
 
 export default function ExperienceForm({
   setIsModalOpen, 
@@ -12,6 +14,8 @@ export default function ExperienceForm({
   setIsModalOpen: (open: boolean) => void;
 }) {
   const { resumeData, setExperience } = useResumeContext();
+  const [startDate, setStartDate] = useState<Date | undefined>();
+  const [endDate, setEndDate] = useState<Date | undefined>();
 
   // We'll just edit the first experience entry for simplicity.
   const initial =
@@ -47,9 +51,14 @@ useEffect(() => {
 }, [resumeData?.experience, reset]);
 
 const onSubmit = async (data: Experience) => {
+  const payload = {
+    ...data,
+    startDate: startDate ? startDate.toISOString() : "",
+    endDate: endDate ? endDate.toISOString() : "",
+  };
   const updated = resumeData?.experience
-    ? [...resumeData.experience, data] // Add new experience to the end
-    : [data]; // If none exist, start array
+    ? [...resumeData.experience, payload] // Add new experience to the end
+    : [payload]; // If none exist, start array
   await setExperience(updated);
   setIsModalOpen(false);
 };
@@ -103,31 +112,56 @@ const onSubmit = async (data: Experience) => {
             </span>
           )}
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Start Date
-          </label>
-          <input
-            {...register("startDate", { required: "Start date is required" })}
-            type="month"
-            className="w-full border border-gray-300 rounded-md p-2"
-          />
-          {errors.startDate && (
-            <span className="text-red-500 text-sm">
-              {errors.startDate.message}
-            </span>
-          )}
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            End Date
-          </label>
-          <input
-            {...register("endDate")}
-            type="month"
-            className="w-full border border-gray-300 rounded-md p-2"
-          />
-        </div>
+       <div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Start Date
+  </label>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button
+        
+        data-empty={!startDate}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        type="button"
+      >
+        {startDate ? startDate.toLocaleDateString() : <span>Pick a date</span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="w-auto p-0">
+     <Calendar
+  mode="single"
+  selected={startDate}
+  captionLayout="dropdown" 
+  onSelect={setStartDate}
+/>
+    </PopoverContent>
+  </Popover>
+</div>
+              <div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    End Date
+  </label>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button
+        
+        data-empty={!endDate}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        type="button"
+      >
+        {endDate ? endDate.toLocaleDateString() : <span>Pick a date</span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="w-auto p-0">
+     <Calendar
+  mode="single"
+  selected={endDate}
+  captionLayout="dropdown" 
+  onSelect={setEndDate}
+/>
+    </PopoverContent>
+  </Popover>
+</div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Description
