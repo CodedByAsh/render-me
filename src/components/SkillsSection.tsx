@@ -2,29 +2,43 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "./ui/button";
+
 import SkillsForm from "./forms/SkillsForm";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, Square, SquarePen, Trash2 } from "lucide-react";
+import { handleDeleted } from "@/lib/utils";
+import { set } from "date-fns";
 
 export default function SkillsSection() {
   const { resumeData, setSkills } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAddMode, setIsAddMode] = useState(false);
+  const [editIndex, setEditIndex] = useState<number | null>(null);
 
 
   const openModal = () => setIsModalOpen(true);
 
+
+  const AddSkillBtn = () => {
+    setIsAddMode(true);
+    setIsModalOpen(true); 
+    setEditIndex(null);
+  }
+
+  const EditSkillBtn = (index: number) => {
+    setIsAddMode(false);
+    setEditIndex(index);
+    setIsModalOpen(true);
+  }
+
   const skills = resumeData?.skills || [];
 
-  const deleteSkill = async (index: number) => {
-    const updatedSkills = skills.filter((_, idx) => idx !== index);
-    await setSkills(updatedSkills);
-  };
+
 
   return (
  <div className="w-[400px]">
   <div className="flex justify-between items-center mb-4">
   <h2 className="font-bold text-2xl">Skills</h2>
-    <button className=" bg-background p-1 rounded-full" onClick={() => setIsModalOpen(true)}>
+    <button className=" bg-background p-1 rounded-full" onClick={() => AddSkillBtn()}>
       <Plus size={22} />
     </button>
     </div>
@@ -35,15 +49,15 @@ export default function SkillsSection() {
   resumeData.skills.map((data, arrayIndex) => (
     <div
       key={arrayIndex}
-      className="flex items-center mb-8"
+      className="flex items-center w-full gap-8"
     >
       {/* Skill Icon */}
       <img src={data.image} alt={data.title} className="w-8 h-8 rounded" />
       {/* Skill Title Centered */}
-      <span className="flex-1 text-center font-semibold text-gray-800">{data.title}</span>
+      <span className="text-center font-semibold text-gray-800">{data.title}</span>
       {/* Percentage Bar */}
-      <div className="flex items-center gap-2 w-35">
-        <div className="w-full h-3 bg-gray-300 rounded-full overflow-hidden">
+      <div className="flex items-center gap-2 w-25">
+        <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">
           <div
             className="h-full bg-accent rounded-full"
             style={{ width: `${data.level}%` }}
@@ -51,13 +65,20 @@ export default function SkillsSection() {
         </div>
       </div>
       {/* Delete Button */}
+      <div className="flex items-center ml-auto gap-4">
       <button
-        onClick={() => deleteSkill(arrayIndex)}
-        className="flex items-center justify-center bg-white text-black rounded-full shadow w-8 h-8 ml-2"
+        onClick={() => handleDeleted(arrayIndex, skills, setSkills)}
+        className="ml-auto text-black  hover:text-accent transition duration-200"
         title="Delete skill"
       >
-        <Minus size={18} />
+        <Trash2 />
       </button>
+      <button className="text-black  hover:text-accent transition duration-200"
+        onClick={() => EditSkillBtn(arrayIndex)}
+      >
+        <SquarePen />
+      </button>
+      </div>
     </div>
   ))
 ) : (
@@ -67,7 +88,7 @@ export default function SkillsSection() {
     {isModalOpen && (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-          <SkillsForm setIsModalOpen={setIsModalOpen} />
+          <SkillsForm setIsModalOpen={setIsModalOpen} isAddMode={isAddMode} editIndex={editIndex} />
         </div>
       </div>
     )}
