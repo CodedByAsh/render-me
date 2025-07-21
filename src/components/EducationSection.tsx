@@ -58,14 +58,14 @@ export default function EducationSection() {
       <p className="text-md">{data.degree}</p>
         </div>
         <div className="flex items-start gap-2">
+      <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
+        <Trash2 />
+      </button>
       <button
         onClick={() => openEditModal(arrayIndex)}
         className=" text-black mr-2 hover:text-accent transition duration-200"
       >
         <SquarePen />
-      </button>
-      <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
-        <Trash2 />
       </button>
 
         </div>

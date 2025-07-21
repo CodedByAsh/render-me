@@ -4,19 +4,19 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import ExperienceForm from "./forms/ExperienceForm";
-import { Plus } from "lucide-react";
+import { Plus, Square, SquarePen, Trash2 } from "lucide-react";
+import { handleDeleted } from "@/lib/utils";
 
 export default function ExperienceSection() {
-  const { resumeData } = useResumeContext();
+  const { resumeData, setExperience } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
 
  const openModal = () => {
-
   setIsModalOpen(true);
 };
 
-
+  
 
   function formatDate(dateStr?: string) {
   if (!dateStr) return "Present";
@@ -26,7 +26,7 @@ export default function ExperienceSection() {
 }
 
   return (
-     <div className="">
+     <div>
        <div className="flex justify-between items-center mb-6 ">
          <h2 className="font-bold text-2xl">Experience</h2>
          <button
@@ -40,16 +40,23 @@ export default function ExperienceSection() {
   resumeData.experience.map((experience, index) => (
     <div key={index} className="bg-background p-4 rounded-2xl space-y-4  mb-4">
       <div>
-        <div className="flex items-center justify-around gap-18">
+        <div className="flex items-center gap-10">
+           <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />         
+         <div className="flex flex-col items-start">
           <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
-          <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />
-          <div className="px-4 py-1 bg-accent rounded-2xl">
+          <span className="font-medium text-gray-700 text-md">{experience.company}</span>
+        </div>
+        <button className="mr-[-20px]  text-black hover:text-accent transition duration-200">
+          <Trash2 onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}/>
+        </button>
+        <button className=" text-black mr-2 hover:text-accent transition duration-200">
+          <SquarePen />
+        </button>
+          <div className="px-4 py-1 bg-accent rounded-2xl ml-auto">
             <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>
           </div>
         </div>
-        <div>
-          <span className="font-medium text-gray-700 text-md">{experience.company}</span>
-        </div>
+        
         <div className="mt-4 font-normal">
           <span className="text-gray-700">{experience.description}</span>
         </div>
