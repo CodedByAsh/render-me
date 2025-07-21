@@ -9,25 +9,29 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 
 export default function ExperienceForm({
-  setIsModalOpen, 
+  setIsModalOpen,
+  isAddMode,
+  editIndex, 
 }: {
   setIsModalOpen: (open: boolean) => void;
+  isAddMode: boolean;
+  editIndex: number | null;
 }) {
   const { resumeData, setExperience } = useResumeContext();
-  const [startDate, setStartDate] = useState<Date | undefined>();
-  const [endDate, setEndDate] = useState<Date | undefined>();
 
-  // We'll just edit the first experience entry for simplicity.
-  const initial =
-    resumeData?.experience && resumeData.experience.length > 0
-      ? resumeData.experience[0]
-      : {
-          company: "",
-          position: "",
-          startDate: "",
-          endDate: "",
-          description: "",
-        };
+
+const initial: Experience = isAddMode
+  ? { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" }
+  : resumeData?.experience && editIndex !== null
+    ? resumeData.experience[editIndex]
+    : { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" };
+
+  const [startDate, setStartDate] = useState<Date | undefined>(
+  initial.startDate ? new Date(initial.startDate) : undefined
+);
+const [endDate, setEndDate] = useState<Date | undefined>(
+  initial.endDate ? new Date(initial.endDate) : undefined
+);
 
   const {
     register,
@@ -38,17 +42,11 @@ export default function ExperienceForm({
     defaultValues: initial,
   });
 
-// ExperienceForm.tsx
 useEffect(() => {
-    reset({
-      company: "",
-      position: "",
-      startDate: "",
-      endDate: "",
-      description: "",
-    });
-  
-}, [resumeData?.experience, reset]);
+  reset(initial);
+  setStartDate(initial.startDate ? new Date(initial.startDate) : undefined);
+  setEndDate(initial.endDate ? new Date(initial.endDate) : undefined);
+}, [isAddMode, editIndex, resumeData?.experience, reset]);
 
 const onSubmit = async (data: Experience) => {
   const payload = {
@@ -56,9 +54,18 @@ const onSubmit = async (data: Experience) => {
     startDate: startDate ? startDate.toISOString() : "",
     endDate: endDate ? endDate.toISOString() : "",
   };
-  const updated = resumeData?.experience
-    ? [...resumeData.experience, payload] // Add new experience to the end
-    : [payload]; // If none exist, start array
+
+  let updated: Experience[] = [];
+  if (isAddMode) {
+    updated = resumeData?.experience ? [...resumeData.experience, payload] : [payload];
+  } else if (resumeData?.experience && editIndex !== null) {
+    updated = resumeData.experience.map((item, idx) =>
+      idx === editIndex ? payload : item
+    );
+  } else {
+    updated = [payload];
+  }
+
   await setExperience(updated);
   setIsModalOpen(false);
 };

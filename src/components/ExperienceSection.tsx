@@ -10,12 +10,25 @@ import { handleDeleted } from "@/lib/utils";
 export default function ExperienceSection() {
   const { resumeData, setExperience } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAddMode, setIsAddMode] = useState(false);
+  const [editIndex, setEditIndex] = useState<number | null>(null);
 
 
  const openModal = () => {
   setIsModalOpen(true);
 };
 
+const AddBtnFunc = () => {
+  setIsAddMode(true);
+  setIsModalOpen(true);
+  setEditIndex(null);
+};
+
+const handleEditBtn = (index: number) => {
+  setIsAddMode(false);
+  setEditIndex(index);
+  setIsModalOpen(true);
+};
   
 
   function formatDate(dateStr?: string) {
@@ -31,7 +44,7 @@ export default function ExperienceSection() {
          <h2 className="font-bold text-2xl">Experience</h2>
          <button
            className="bg-background p-1 rounded-full"
-           onClick={openModal}
+           onClick={() => AddBtnFunc()}
          >
            <Plus size={20} />
          </button>
@@ -49,7 +62,8 @@ export default function ExperienceSection() {
         <button className="mr-[-20px]  text-black hover:text-accent transition duration-200">
           <Trash2 onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}/>
         </button>
-        <button className=" text-black mr-2 hover:text-accent transition duration-200">
+        <button className=" text-black  hover:text-accent transition duration-200"
+        onClick={() => handleEditBtn(index)}>
           <SquarePen />
         </button>
           <div className="px-4 py-1 bg-accent rounded-2xl ml-auto">
@@ -73,7 +87,7 @@ export default function ExperienceSection() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-            <ExperienceForm setIsModalOpen={setIsModalOpen} />
+            <ExperienceForm setIsModalOpen={setIsModalOpen} isAddMode={isAddMode} editIndex={editIndex} />
           </div>
         </div>
       )}
