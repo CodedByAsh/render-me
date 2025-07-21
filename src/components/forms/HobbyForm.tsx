@@ -8,13 +8,21 @@ import { Button } from "../ui/button";
 
 export default function HobbyForm({
   setIsModalOpen,
+  isAddMode,
+  editIndex,
 }: {
   setIsModalOpen: (open: boolean) => void;
+  isAddMode: boolean;
+  editIndex: number | null;
 }) {
   const { resumeData, setHobbies } = useResumeContext();
 
   // We'll just edit the first hobby entry for simplicity.
-  const initial = { name: "", description: "", icon: "" };
+    const initial = isAddMode
+    ? { name: "", icon: "" }
+    : resumeData?.hobbies && editIndex !== null
+      ? resumeData.hobbies[editIndex]
+      : { name: "", icon: "" };
 
   const {
     register,
@@ -26,18 +34,23 @@ export default function HobbyForm({
   });
 
   useEffect(() => {
-    reset(
-      
-    )
-  }, [resumeData?.hobbies, reset]);
+    reset(initial);
+  }, [reset]);
 
-const onSubmit = async (data: Hobby) => {
-  const updated = resumeData?.hobbies
-    ? [...resumeData.hobbies, data] // Add new hobby to the end
-    : [data]; // If none exist, start array
-  await setHobbies(updated);
-  setIsModalOpen(false);
-};
+  const onSubmit = async (data: Hobby) => {
+    let updated: Hobby[];
+    if (isAddMode) {
+      updated = resumeData?.hobbies ? [...resumeData.hobbies, data] : [data];
+    } else if (resumeData?.hobbies && editIndex !== null) {
+      updated = resumeData.hobbies.map((item, idx) =>
+        idx === editIndex ? data : item
+      );
+    } else {
+      updated = [data];
+    }
+    await setHobbies(updated);
+    setIsModalOpen(false);
+  };
 
   const closeModal = () => {
     setIsModalOpen(false);
