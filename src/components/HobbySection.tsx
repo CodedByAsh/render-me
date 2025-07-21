@@ -16,7 +16,7 @@ export default function HobbySection() {
 
   return (
 
-     <div className=" h-full">
+     <div className="h-full">
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Hobbies & Interests</h2>
          <button

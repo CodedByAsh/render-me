@@ -14,7 +14,7 @@ export default function PortfolioSection() {
   const portfolio = resumeData?.portfolio;
 
   return (
-    <div className="w-[300px]">
+    <div >
       <div className="flex justify-between items-center mb-10">
         <h2 className="font-bold text-2xl">Portfolio</h2>
         <button

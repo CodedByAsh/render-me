@@ -41,7 +41,7 @@ export default function SkillsForm({
 
 useEffect(() => {
   reset(initialFormValue);
-}, [reset, initialFormValue]);
+}, [reset]);
 
 const onSubmit = async (data: SkillInput) => {
   const newSkill: Skill = {

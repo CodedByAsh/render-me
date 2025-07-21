@@ -15,7 +15,7 @@ export default function ContactSection() {
   const contact = resumeData?.contact;
 
    return (
-     <div className="w-[300px]">
+     <div>
        <div className="flex justify-between items-center mb-10">
          <h2 className="font-bold text-2xl">Contact</h2>
          <button

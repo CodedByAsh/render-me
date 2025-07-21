@@ -27,7 +27,7 @@ export default function AboutSection() {
        </div>
       {/* Display Current Data */}
       {/* {about?.summary ? ( */}
-      <div className="bg-background w-[700px] p-4 rounded-2xl space-y-4">
+      <div className="bg-background p-4 rounded-2xl space-y-4">
       <p className="text-gray-900">
         Even before brunch was cool, I was crafting code with artisan precision
         and sipping single-origin coffee. Fueled by creativity and a love for

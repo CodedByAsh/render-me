@@ -49,12 +49,12 @@ export default function SkillsSection() {
   resumeData.skills.map((data, arrayIndex) => (
     <div
       key={arrayIndex}
-      className="flex items-center w-full gap-8"
+      className="flex items-center w-full gap-8 mb-5"
     >
       {/* Skill Icon */}
       <img src={data.image} alt={data.title} className="w-8 h-8 rounded" />
       {/* Skill Title Centered */}
-      <span className="text-center font-semibold text-gray-800">{data.title}</span>
+      <span className="text-center font-semibold text-gray-800 w-25">{data.title}</span>
       {/* Percentage Bar */}
       <div className="flex items-center gap-2 w-25">
         <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">

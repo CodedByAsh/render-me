@@ -57,7 +57,7 @@ export default function EducationSection() {
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
         </div>
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-2">
       <button
         onClick={() => openEditModal(arrayIndex)}
         className=" text-black mr-2 hover:text-accent transition duration-200"
