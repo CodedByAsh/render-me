@@ -4,13 +4,27 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import SocialMediaForm from "./forms/SocialMediaForm";
-import { Plus } from "lucide-react";
+import { Plus, SquarePen, Trash2 } from "lucide-react";
+import { handleDeleted } from "@/lib/utils";
 
 export default function SocialMediaSection() {
-  const { resumeData } = useResumeContext();
+  const { resumeData, setSocialMedia } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAddMode, setIsAddMode] = useState(false);
+  const [editIndex, setEditIndex] = useState<number | null>(null);
 
-  const openModal = () => setIsModalOpen(true);
+  const openAddModal = () => {
+    setIsModalOpen(true); 
+    setIsAddMode(true);
+  };
+
+  const openEditModal = (index: number) => {
+    setIsModalOpen(true);
+    setIsAddMode(false);
+    setEditIndex(index);
+  };
+
+
 
   const socialMedia = resumeData?.socialMedia || [];
 
@@ -20,25 +34,35 @@ export default function SocialMediaSection() {
          <h2 className="font-bold text-2xl">Social Media</h2>
          <button
            className="bg-background  p-1 rounded-full"
-           onClick={openModal}
+           onClick={() => openAddModal()}
          >
            <Plus size={22} />
          </button>
        </div>
-<div className="bg-background px-12 py-8 rounded-2xl ">
+<div className="bg-background px-8 py-8 rounded-2xl ">
   {socialMedia.length > 0 ? (
-    <div className="flex flex-col flex-wrap gap-8 justify-center items-start">
+    <div>
       {socialMedia.map((item, index) => (
-        <div key={index} className="flex items-center space-y-2">
+        <div key={index} className="flex items-center mb-5">
           
           <a
             href={item.url}
             target="_blank"
-            rel="noopener noreferrer" className="flex  gap-4"
+            rel="noopener noreferrer" className="flex gap-10 items-center "
           >
-            <img src={item.image} alt={item.url} className="w-10 h-10 mb-1 rounded-xl" />
+            <img src={item.image} alt={item.url} className="w-10 h-10 rounded-xl" />
             <h3 className="text-lg font-normal">{item.url}</h3>
           </a>
+          <div className="flex gap-3 ml-auto">
+
+          <button className="text-black hover:text-accent transition duration-200"
+          onClick={() => handleDeleted(index, resumeData!.socialMedia!, setSocialMedia )}>
+            <Trash2 />
+          </button>
+          <button className="text-black hover:text-accent transition duration-200" onClick={() => openEditModal(index)}>
+            <SquarePen />
+          </button>
+          </div>
         </div>
       ))}
     </div>
@@ -51,7 +75,7 @@ export default function SocialMediaSection() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-overlay/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-            <SocialMediaForm setIsModalOpen={setIsModalOpen} />
+            <SocialMediaForm setIsModalOpen={setIsModalOpen} isAddMode={isAddMode} editIndex={editIndex} />
           </div>
         </div>
       )}

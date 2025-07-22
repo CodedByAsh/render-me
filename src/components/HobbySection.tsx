@@ -34,13 +34,13 @@ export default function HobbySection() {
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Hobbies & Interests</h2>
          <button
-           className="bg-background  p-1 rounded-full"
+           className="bg-background p-1 rounded-full"
            onClick={() => handleOpenAddModal()}
          >
-           <Plus size={22} />
+           <Plus size={20} />
          </button>
        </div>
-<div className="bg-background px-12 py-8 rounded-2xl ">
+<div className="bg-background px-4 py-8 rounded-2xl ">
   {hobbies.length > 0 ? (
     <div className="flex flex-col gap-6 justify-center">
       {hobbies.map((hobby, index) => (
@@ -48,7 +48,7 @@ export default function HobbySection() {
           <img src={hobby.icon} alt={hobby.name} className="w-15 h-15 p-2 bg-accent rounded-full"/>
           <h3 className="text-lg font-normal">{hobby.name}</h3>
 
-          <div className="flex items-center gap-4 ml-auto">
+          <div className="flex items-center gap-2 ml-auto">
             <button className="text-black hover:text-accent transition duration-200"
             onClick={() => handleDeleted(index, hobbies, setHobbies)}>
             

@@ -38,9 +38,14 @@ export default function page() {
         <div className="mt-6">
           <ExperienceSection />
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-10">
-          <HobbySection />
-          <SocialMediaSection />
+        <div className="mt-6 grid grid-cols-3 gap-10">
+          <div className="col-span-1">
+<HobbySection />
+          </div>
+          <div className="col-span-2">
+<SocialMediaSection />
+          </div>
+          
         </div>
 
       </div>
