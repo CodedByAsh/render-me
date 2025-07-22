@@ -84,13 +84,13 @@ const onSubmit = async (data: SkillInput) => {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Image URL
+           Icon
           </label>
           <input
-            {...register("image", { required: "Image URL is required" })}
+            {...register("image", { required: "Icon is required" })}
             type="text"
             className="w-full border border-gray-300 rounded-md p-2"
-            placeholder="https://example.com/image.png"
+            placeholder="image.png"
           />
           {errors.image && (
             <span className="text-red-500 text-sm">{errors.image.message}</span>

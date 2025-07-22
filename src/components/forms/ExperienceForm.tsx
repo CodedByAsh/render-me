@@ -90,6 +90,17 @@ const onSubmit = async (data: Experience) => {
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Company Logo (filename in /public)
+  </label>
+  <input
+    {...register("CompanyLogo")}
+    type="text"
+    className="w-full border border-gray-300 rounded-md p-2"
+    placeholder="image.png"
+  />
+</div>
+        <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Company
           </label>
