@@ -132,9 +132,9 @@ const onSubmit = async (data: SkillInput) => {
         <div className="flex gap-2 pt-4">
           <Button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1"
+            className="bg-accent hover:bg-accent-dark text-white px-4 py-2 rounded flex-1"
           >
-            {heading}
+            Save Changes
           </Button>
           <Button
             type="button"
