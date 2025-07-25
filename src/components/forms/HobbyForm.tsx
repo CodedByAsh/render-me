@@ -8,13 +8,21 @@ import { Button } from "../ui/button";
 
 export default function HobbyForm({
   setIsModalOpen,
+  isAddMode,
+  editIndex,
 }: {
   setIsModalOpen: (open: boolean) => void;
+  isAddMode: boolean;
+  editIndex: number | null;
 }) {
   const { resumeData, setHobbies } = useResumeContext();
 
   // We'll just edit the first hobby entry for simplicity.
-  const initial = { name: "", description: "", icon: "" };
+    const initial = isAddMode
+    ? { name: "", icon: "" }
+    : resumeData?.hobbies && editIndex !== null
+      ? resumeData.hobbies[editIndex]
+      : { name: "", icon: "" };
 
   const {
     register,
@@ -26,18 +34,23 @@ export default function HobbyForm({
   });
 
   useEffect(() => {
-    reset(
-      
-    )
-  }, [resumeData?.hobbies, reset]);
+    reset(initial);
+  }, [reset]);
 
-const onSubmit = async (data: Hobby) => {
-  const updated = resumeData?.hobbies
-    ? [...resumeData.hobbies, data] // Add new hobby to the end
-    : [data]; // If none exist, start array
-  await setHobbies(updated);
-  setIsModalOpen(false);
-};
+  const onSubmit = async (data: Hobby) => {
+    let updated: Hobby[];
+    if (isAddMode) {
+      updated = resumeData?.hobbies ? [...resumeData.hobbies, data] : [data];
+    } else if (resumeData?.hobbies && editIndex !== null) {
+      updated = resumeData.hobbies.map((item, idx) =>
+        idx === editIndex ? data : item
+      );
+    } else {
+      updated = [data];
+    }
+    await setHobbies(updated);
+    setIsModalOpen(false);
+  };
 
   const closeModal = () => {
     setIsModalOpen(false);
@@ -49,7 +62,7 @@ const onSubmit = async (data: Hobby) => {
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold">Edit Hobby</h3>
+        <h3 className="text-lg font-semibold">{isAddMode ? "Add Hobby" : "Edit Hobby"}</h3>
         <button
           onClick={closeModal}
           className="text-gray-500 hover:text-gray-700"
@@ -84,7 +97,7 @@ const onSubmit = async (data: Hobby) => {
         <div className="flex gap-2 pt-4">
           <Button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1"
+            className="bg-accent hover:bg-accent-dark text-white px-4 py-2 rounded flex-1"
           >
             Save Changes
           </Button>

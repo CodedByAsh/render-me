@@ -45,7 +45,7 @@ export default function SignIn() {
 
   return (
     <div className="flex items-center justify-center h-screen">
-      <Card className="py-8 px-4 bg-[#EEE9E3] border-none shadow-sm w-[500px]  ">
+      <Card className="py-8 px-4 bg-background border-none shadow-sm w-[500px]  ">
         <CardHeader className="mb-8">
           <CardTitle className="text-3xl ">
             Welcome to Render<span className="text-[#7DD2FC]">ME</span>

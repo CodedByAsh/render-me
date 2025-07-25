@@ -1,29 +1,37 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Experience } from "@/lib/types";
 import { Button } from "../ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Calendar } from "../ui/calendar";
 
 export default function ExperienceForm({
-  setIsModalOpen, 
+  setIsModalOpen,
+  isAddMode,
+  editIndex, 
 }: {
   setIsModalOpen: (open: boolean) => void;
+  isAddMode: boolean;
+  editIndex: number | null;
 }) {
   const { resumeData, setExperience } = useResumeContext();
 
-  // We'll just edit the first experience entry for simplicity.
-  const initial =
-    resumeData?.experience && resumeData.experience.length > 0
-      ? resumeData.experience[0]
-      : {
-          company: "",
-          position: "",
-          startDate: "",
-          endDate: "",
-          description: "",
-        };
+
+const initial: Experience = isAddMode
+  ? { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" }
+  : resumeData?.experience && editIndex !== null
+    ? resumeData.experience[editIndex]
+    : { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" };
+
+  const [startDate, setStartDate] = useState<Date | undefined>(
+  initial.startDate ? new Date(initial.startDate) : undefined
+);
+const [endDate, setEndDate] = useState<Date | undefined>(
+  initial.endDate ? new Date(initial.endDate) : undefined
+);
 
   const {
     register,
@@ -34,22 +42,30 @@ export default function ExperienceForm({
     defaultValues: initial,
   });
 
-// ExperienceForm.tsx
 useEffect(() => {
-    reset({
-      company: "",
-      position: "",
-      startDate: "",
-      endDate: "",
-      description: "",
-    });
-  
-}, [resumeData?.experience, reset]);
+  reset(initial);
+  setStartDate(initial.startDate ? new Date(initial.startDate) : undefined);
+  setEndDate(initial.endDate ? new Date(initial.endDate) : undefined);
+}, [isAddMode, editIndex, resumeData?.experience, reset]);
 
 const onSubmit = async (data: Experience) => {
-  const updated = resumeData?.experience
-    ? [...resumeData.experience, data] // Add new experience to the end
-    : [data]; // If none exist, start array
+  const payload = {
+    ...data,
+    startDate: startDate ? startDate.toISOString() : "",
+    endDate: endDate ? endDate.toISOString() : "",
+  };
+
+  let updated: Experience[] = [];
+  if (isAddMode) {
+    updated = resumeData?.experience ? [...resumeData.experience, payload] : [payload];
+  } else if (resumeData?.experience && editIndex !== null) {
+    updated = resumeData.experience.map((item, idx) =>
+      idx === editIndex ? payload : item
+    );
+  } else {
+    updated = [payload];
+  }
+
   await setExperience(updated);
   setIsModalOpen(false);
 };
@@ -64,7 +80,7 @@ const onSubmit = async (data: Experience) => {
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold">Edit Experience</h3>
+        <h3 className="text-lg font-semibold">{isAddMode ? "Add Experience" : "Edit Experience"}</h3>
         <button
           onClick={closeModal}
           className="text-gray-500 hover:text-gray-700"
@@ -73,6 +89,17 @@ const onSubmit = async (data: Experience) => {
         </button>
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Company Logo (filename in /public)
+  </label>
+  <input
+    {...register("CompanyLogo")}
+    type="text"
+    className="w-full border border-gray-300 rounded-md p-2"
+    placeholder="image.png"
+  />
+</div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Company
@@ -103,31 +130,56 @@ const onSubmit = async (data: Experience) => {
             </span>
           )}
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Start Date
-          </label>
-          <input
-            {...register("startDate", { required: "Start date is required" })}
-            type="month"
-            className="w-full border border-gray-300 rounded-md p-2"
-          />
-          {errors.startDate && (
-            <span className="text-red-500 text-sm">
-              {errors.startDate.message}
-            </span>
-          )}
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            End Date
-          </label>
-          <input
-            {...register("endDate")}
-            type="month"
-            className="w-full border border-gray-300 rounded-md p-2"
-          />
-        </div>
+       <div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Start Date
+  </label>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button
+        
+        data-empty={!startDate}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        type="button"
+      >
+        {startDate ? startDate.toLocaleDateString() : <span>Pick a date</span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="w-auto p-0">
+     <Calendar
+  mode="single"
+  selected={startDate}
+  captionLayout="dropdown" 
+  onSelect={setStartDate}
+/>
+    </PopoverContent>
+  </Popover>
+</div>
+              <div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    End Date
+  </label>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button
+        
+        data-empty={!endDate}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        type="button"
+      >
+        {endDate ? endDate.toLocaleDateString() : <span>Pick a date</span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="w-auto p-0">
+     <Calendar
+  mode="single"
+  selected={endDate}
+  captionLayout="dropdown" 
+  onSelect={setEndDate}
+/>
+    </PopoverContent>
+  </Popover>
+</div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Description
@@ -141,7 +193,7 @@ const onSubmit = async (data: Experience) => {
         <div className="flex gap-2 pt-4">
           <Button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1"
+            className="bg-accent hover:bg-accent-dark text-white px-4 py-2 rounded flex-1"
           >
             Save Changes
           </Button>

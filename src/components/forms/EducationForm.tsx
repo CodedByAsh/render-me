@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Education } from "@/lib/types";
 import { Button } from "../ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Calendar } from "../ui/calendar";
 
 export default function EducationForm({
   setIsModalOpen, isAddMode, editIndex
@@ -14,6 +16,8 @@ export default function EducationForm({
   editIndex: number | null;
 }) {
   const { resumeData, setEducation } = useResumeContext();
+  const [startDate, setStartDate] = useState<Date | undefined>();
+  const [endDate, setEndDate] = useState<Date | undefined>();
 
   const initialFormValue = isAddMode
     ? { school: "", degree: "", startDate: "", endDate: "" }
@@ -40,20 +44,25 @@ export default function EducationForm({
     }
   }, [resumeData?.education, reset, isAddMode, editIndex]);
   
-  const onSubmit = async (data: Education) => {
-    let updated: Education[];
-    if (isAddMode) {
-      updated = resumeData?.education ? [...resumeData.education, data] : [data];
-    } else if (resumeData?.education && editIndex !== null) {
-      updated = resumeData.education.map((item, idx) =>
-        idx === editIndex ? data : item
-      );
-    } else {
-      updated = [data];
-    }
-    await setEducation(updated);
-    setIsModalOpen(false);
+const onSubmit = async (data: Education) => {
+  const payload = {
+    ...data,
+    startDate: startDate ? startDate.toISOString() : "",
+    endDate: endDate ? endDate.toISOString() : "",
   };
+  let updated: Education[];
+  if (isAddMode) {
+    updated = resumeData?.education ? [...resumeData.education, payload] : [payload];
+  } else if (resumeData?.education && editIndex !== null) {
+    updated = resumeData.education.map((item, idx) =>
+      idx === editIndex ? payload : item
+    );
+  } else {
+    updated = [payload];
+  }
+  await setEducation(updated);
+  setIsModalOpen(false);
+};
 
   const closeModal = () => {
     setIsModalOpen(false);
@@ -104,35 +113,60 @@ export default function EducationForm({
             </span>
           )}
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Start Date
-          </label>
-          <input
-            {...register("startDate", { required: "Start date is required" })}
-            type="month"
-            className="w-full border border-gray-300 rounded-md p-2"
-          />
-          {errors.startDate && (
-            <span className="text-red-500 text-sm">
-              {errors.startDate.message}
-            </span>
-          )}
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            End Date
-          </label>
-          <input
-            {...register("endDate")}
-            type="month"
-            className="w-full border border-gray-300 rounded-md p-2"
-          />
-        </div>
+<div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Start Date
+  </label>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button
+        
+        data-empty={!startDate}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        type="button"
+      >
+        {startDate ? startDate.toLocaleDateString() : <span>Pick a date</span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="w-auto p-0">
+     <Calendar
+  mode="single"
+  selected={startDate}
+  captionLayout="dropdown" 
+  onSelect={setStartDate}
+/>
+    </PopoverContent>
+  </Popover>
+</div>
+<div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    End Date
+  </label>
+  <Popover>
+    <PopoverTrigger asChild>
+      <Button
+        
+        data-empty={!endDate}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        type="button"
+      >
+        {endDate ? endDate.toLocaleDateString() : <span>Pick a date</span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="w-auto p-0">
+     <Calendar
+  mode="single"
+  selected={endDate}
+  captionLayout="dropdown" 
+  onSelect={setEndDate}
+/>
+    </PopoverContent>
+  </Popover>
+</div>
         <div className="flex gap-2 pt-4">
           <Button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1"
+            className="bg-accent hover:bg-accent-dark text-white px-4 py-2 rounded flex-1"
           >
             Save Changes
           </Button>

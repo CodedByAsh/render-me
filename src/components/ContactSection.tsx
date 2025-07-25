@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "./ui/button";
 import ContactForm from "./forms/ContactForm";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, SquarePen } from "lucide-react";
 
 export default function ContactSection() {
   const { resumeData } = useResumeContext();
@@ -15,31 +15,31 @@ export default function ContactSection() {
   const contact = resumeData?.contact;
 
    return (
-     <div className="w-[300px]">
-       <div className="flex justify-between items-center mb-10">
+     <div>
+       <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Contact</h2>
          <button
-           className="bg-[#EEE9E3] px-4 py-1 rounded-full"
+           className="text-black mr-2 hover:text-accent transition duration-200"
            onClick={openModal}
          >
-           Edit
+           <SquarePen />
          </button>
        </div>
 {contact ? (
   <div className="space-y-3">
     <div className="flex items-center gap-6">
       {/* Phone Icon */}
-      <Phone size={30} className="text-[#D6DB26] bg-black rounded-full p-2" />
+      <Phone size={25} className="text-black "  />
       <span>{contact.phone}</span>
     </div>
     <div className="flex items-center gap-6">
       {/* Email Icon */}
-      <Mail size={30} className="text-[#D6DB26] bg-black rounded-full p-2" />
+      <Mail size={25} className="text-black " />
       <span >{contact.email}</span>
     </div>
     <div className="flex items-center gap-6">
       {/* Location Icon */}
-      <MapPin size={30} className="text-[#D6DB26] bg-black rounded-full p-2" />
+      <MapPin size={25} className="text-black "  />
       <span>{contact.address ? contact.address : "South Africa"}</span>
     </div>
   </div>
@@ -47,7 +47,7 @@ export default function ContactSection() {
   <div className="text-gray-500">No contact information available</div>
 )}
          {isModalOpen && (
-           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+           <div className="fixed inset-0 bg-overlay/50 bg-opacity-50 flex items-center justify-center z-50">
              <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
                <ContactForm setIsModalOpen={setIsModalOpen} />
              </div>

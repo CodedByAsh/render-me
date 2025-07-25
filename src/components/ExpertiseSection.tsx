@@ -22,13 +22,13 @@ export default function ExpertiseSection() {
       <div className="flex justify-between items-center mb-4">
         <h2 className="font-bold text-2xl">Expertise</h2>
         <button
-          className="bg-[#EEE9E3] p-1 rounded-full"
+          className="bg-background p-1 rounded-full"
           onClick={() => setIsModalOpen(true)}
         >
           <Plus size={22} />
         </button>
       </div>
-      <div className="bg-[#EEE9E3] p-3 rounded-2xl relative">
+      <div className="bg-background p-3 rounded-2xl relative">
         {expertiseList.length ? (
           expertiseList.map((data, arrayIndex) => (
             <div
@@ -43,7 +43,7 @@ export default function ExpertiseSection() {
               <div className="flex items-center gap-2 w-48">
                 <div className="w-full h-5 bg-gray-300 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#D6DB26] rounded-full"
+            className="h-full bg-accent rounded-full"
             style={{ width: `${data.level}%` }}
           ></div>
                 </div>
@@ -64,7 +64,7 @@ export default function ExpertiseSection() {
         )}
         {/* Modal */}
         {isModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="fixed inset-0 bg-overlay/50 flex items-center justify-center z-50">
             <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
               <ExpertiseForm setIsModalOpen={setIsModalOpen} />
             </div>

@@ -8,16 +8,17 @@ import { Button } from "../ui/button";
 
 export default function SocialMediaForm({
   setIsModalOpen,
+  isAddMode,
+  editIndex,
 }: {
   setIsModalOpen: (open: boolean) => void;
+  isAddMode: boolean;
+  editIndex: number | null;
 }) {
   const { resumeData, setSocialMedia } = useResumeContext();
 
   // We'll just edit the first social media entry for simplicity.
-  const initial = {
-    image: "",
-    url: "",
-  };
+  const initial = isAddMode ? { image: "", url: "" } : resumeData?.socialMedia ? resumeData.socialMedia[editIndex!] : { image: "", url: "" };
 
   const {
     register,
@@ -30,19 +31,25 @@ export default function SocialMediaForm({
 
   useEffect(() => {
     if (resumeData?.socialMedia && resumeData.socialMedia.length > 0) {
-      reset({
-        image: "",
-        url: "",
-     });
+      reset(initial);
     }
   }, [resumeData?.socialMedia, reset]);
 
-  const onSubmit = async (data: SocialMedia) => {
-    // Replace or add the first social media entry
-   const updated = resumeData?.socialMedia ? [...resumeData.socialMedia, data] : [data];
-   await setSocialMedia(updated);
-    setIsModalOpen(false);
-  };
+const onSubmit = async (data: SocialMedia) => {
+  let updated: SocialMedia[];
+  if (isAddMode) {
+    updated = resumeData?.socialMedia ? [...resumeData.socialMedia, data] : [data];
+  } else if (resumeData?.socialMedia && editIndex !== null) {
+    updated = resumeData.socialMedia.map((item, idx) =>
+      idx === editIndex ? data : item
+    );
+  } else {
+    updated = [data];
+  }
+
+  await setSocialMedia(updated);
+  setIsModalOpen(false);
+};
 
   const closeModal = () => {
     setIsModalOpen(false);
@@ -52,7 +59,7 @@ export default function SocialMediaForm({
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold">Edit Social Media</h3>
+        <h3 className="text-lg font-semibold">{isAddMode ? "Add Social Media" : "Edit Social Media"}</h3>
         <button
           onClick={closeModal}
           className="text-gray-500 hover:text-gray-700"
@@ -85,16 +92,16 @@ export default function SocialMediaForm({
         </div>
                 <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Platform Logo
+            Icon
           </label>
           <input
             {...register("image", {
-              required: "image is required",
-              
+              required: "Icon is required",
+
             })}
-            type="url"
+            type="text"
             className="w-full border border-gray-300 rounded-md p-2"
-            placeholder="Instagram"
+            placeholder="instagram.png"
           />
           {errors.image && (
             <span className="text-red-500 text-sm">{errors.image.message}</span>
@@ -103,7 +110,7 @@ export default function SocialMediaForm({
         <div className="flex gap-2 pt-4">
           <Button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1"
+            className="bg-accent hover:bg-accent-dark text-white px-4 py-2 rounded flex-1"
           >
             Save Changes
           </Button>

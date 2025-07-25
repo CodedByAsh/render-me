@@ -12,42 +12,36 @@ import React from "react";
 
 export default function page() {
   return (
-    <div className=" w-full flex justify-center items-center py-6 gap-10">
-      <div className="flex flex-col items-center self-start gap-10">
-
-
-        <img
-          src="/Placehoder.png"
-          alt="Placeholder"
-          width={150}
-          height={150}
-          className="rounded-full"
-        />
+   <div className="grid grid-cols-3 py-15 max-w-7xl w-full mx-auto ">
+      {/* Left column */}
+      <div className="flex flex-col items-start gap-6 col-span-1">
 
         <PersonalInfoSection />
         <EducationSection />
         <SkillsSection />
-        <ExpertiseSection />
       </div>
-      <div>
-        <div className="flex items-center gap-20">
+
+      <div className="col-span-2 mx-auto">
+        <div className="grid grid-cols-2 gap-10">
           <PortfolioSection />
           <ContactSection />
         </div>
-
         <div className="mt-6">
           <AboutSection />
         </div>
         <div className="mt-6">
           <ExperienceSection />
         </div>
-        <div className="mt-6">
-          <HobbySection />
+        <div className="mt-6 grid grid-cols-3 gap-10">
+          <div className="col-span-1">
+<HobbySection />
+          </div>
+          <div className="col-span-2">
+<SocialMediaSection />
+          </div>
+          
         </div>
 
-        <div className="mt-6">
-          <SocialMediaSection />
-        </div>
       </div>
     </div>
   );

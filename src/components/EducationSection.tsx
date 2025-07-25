@@ -1,13 +1,16 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "./ui/button";
+
 import EducationForm from "./forms/EducationForm";
+import { handleDeleted } from "@/lib/utils";
 
 export default function EducationSection() {
-  const { resumeData } = useResumeContext();
+
+  
+  const { resumeData, setEducation } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddMode, setIsAddMode] = useState(false);
   const [editIndex, setEditIndex] = useState<number | null>(null);
@@ -29,37 +32,40 @@ export default function EducationSection() {
 
   return (
 <div className="w-[400px]">
-  <div className="flex justify-between items-center mb-4">
+  <div className="flex justify-between items-center mb-6">
   <h2 className="font-bold text-2xl">Education</h2>
-    <button className=" bg-[#EEE9E3] p-1 rounded-full" onClick={openAddModal}>
+    <button className=" bg-background p-1 rounded-full" onClick={openAddModal}>
       <Plus size={22} />
     </button>
 
   </div>
-  <div className="bg-[#EEE9E3] p-3 rounded-2xl group relative">
-    {/* Edit button, hidden by default, shown on hover */}
+  <div className="bg-background p-3 rounded-2xl group relative">
+    
 
 {resumeData?.education?.length ? (
   resumeData.education.map((data, arrayIndex) => (
     <div>
     <div
       key={arrayIndex}
-      className="border-l-2 border-[#D6DB26] pl-4 space-y-1 mb-4"
+      className="border-l-2 border-accent pl-4 space-y-1 mb-4"
     >
       <div className="flex items-center justify-between">
         <div>
-      <div className="bg-[#D6DB26] w-25 p-1 rounded-2xl text-center text-sm">
+      <div className="bg-accent w-25 p-1 rounded-2xl text-center text-sm">
         {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : ""}
       </div>
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
         </div>
-        <div>
+        <div className="flex items-start justify-center gap-2">
+      <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
+        <Trash2 size={18}/>
+      </button>
       <button
         onClick={() => openEditModal(arrayIndex)}
-        className="flex  bg-white text-black px-3 py-1 rounded-xl shadow"
+        className=" text-black mr-2 hover:text-accent transition duration-200"
       >
-        Edit
+        <SquarePen size={18}/>
       </button>
 
         </div>
@@ -68,7 +74,6 @@ export default function EducationSection() {
 
     </div>
     
-      {/* Edit button for each degree */}
     </div>
   ))
 ) : (
@@ -76,7 +81,7 @@ export default function EducationSection() {
 )}
     {/* EditModal */}
     {isModalOpen && (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="fixed inset-0 bg-overlay/50 bg-opacity-50 flex items-center justify-center z-50">
         <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
           <EducationForm setIsModalOpen={setIsModalOpen} isAddMode={isAddMode} editIndex={editIndex}/>
         </div>

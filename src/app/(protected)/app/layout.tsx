@@ -8,8 +8,11 @@ export default function ProtectedAppLayout({
 }) {
   return (
     <RequireAuth>
+
       <Header />
+      <div className="max-w-7xl mx-auto">
       {children}
+      </div>
     </RequireAuth>
   );
 }
