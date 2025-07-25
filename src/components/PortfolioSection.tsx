@@ -15,19 +15,19 @@ export default function PortfolioSection() {
 
   return (
     <div >
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex md:justify-between items-center mb-4 md:mb-6 gap-4 md:gap-0 ">
         <h2 className="font-bold text-2xl">Portfolio</h2>
         <button
-          className="text-black mr-2 hover:text-accent transition duration-200"
+          className="text-black md:mr-2 hover:text-accent transition duration-200"
           onClick={openModal}
         >
-          <SquarePen />
+          <SquarePen className="w-5 h-5 md:w-7 md:h-7" />
         </button>
       </div>
-    {portfolio ? (      <div className="space-y-1">
-        <h3 className="text-xl font-bold">{portfolio.name}</h3>
-        <p className="text-gray-600">{portfolio.creator}</p>
-        <a href={portfolio.link} target="_blank" rel="noopener noreferrer" className="text-black underline break-all">
+    {portfolio ? (      <div className="md:space-y-1">
+        <h3 className="text-md md:text-xl font-bold">{portfolio.name}</h3>
+        <p className="text-gray-600 text-md">{portfolio.creator}</p>
+        <a href={portfolio.link} target="_blank" rel="noopener noreferrer" className="text-black underline break-all text-sm">
           {portfolio.link}
         </a>
       </div>) : (

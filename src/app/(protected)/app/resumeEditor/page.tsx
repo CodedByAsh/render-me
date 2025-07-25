@@ -12,24 +12,24 @@ import React from "react";
 
 export default function page() {
   return (
-   <div className="grid grid-cols-3 py-15 max-w-7xl w-full mx-auto ">
+   <div className="md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
       {/* Left column */}
-      <div className="flex flex-col items-start gap-6 col-span-1">
+      <div className="flex flex-col md:items-start gap-4 md:col-span-1">
 
         <PersonalInfoSection />
         <EducationSection />
         <SkillsSection />
       </div>
 
-      <div className="col-span-2 mx-auto">
-        <div className="grid grid-cols-2 gap-10">
+      <div className="md:col-span-2 md:mx-auto mt-4 md:mt-0">
+        <div className="grid grid-cols-2  md:gap-10">
           <PortfolioSection />
           <ContactSection />
         </div>
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">
           <AboutSection />
         </div>
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">  
           <ExperienceSection />
         </div>
         <div className="mt-6 grid grid-cols-3 gap-10">

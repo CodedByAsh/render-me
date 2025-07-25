@@ -15,8 +15,8 @@ export default function AboutSection() {
   const about = resumeData?.about;
 
   return (
-     <div className=" h-full">
-       <div className="flex justify-between items-center mb-6">
+     <div className="h-full w-[350px] md:w-full">
+       <div className="flex justify-between items-center mb-4 md:mb-6 ">
          <h2 className="font-bold text-2xl">Profile</h2>
          <button
            className="text-black mr-2 hover:text-accent transition duration-200"
@@ -27,14 +27,10 @@ export default function AboutSection() {
        </div>
       {/* Display Current Data */}
       {/* {about?.summary ? ( */}
-      <div className="bg-background p-4 rounded-2xl space-y-4">
+      <div className="bg-background p-2 md:p-4 rounded-2xl space-y-4">
       <p className="text-gray-900">
-        Even before brunch was cool, I was crafting code with artisan precision
-        and sipping single-origin coffee. Fueled by creativity and a love for
-        all things digital, I blend modern tech stacks with vintage vibes to
-        build experiences that are as smooth as a vinyl record. When I’m not
-        coding, you’ll find me exploring indie bookstores, sketching ideas in my
-        Moleskine, or hunting for the city’s best pour-over.
+        {resumeData?.about?.summary ||
+          "No summary provided. Please add your profile summary."}
       </p>
       </div>
 

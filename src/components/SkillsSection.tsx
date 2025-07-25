@@ -35,8 +35,8 @@ export default function SkillsSection() {
 
 
   return (
- <div className="w-[400px]">
-  <div className="flex justify-between items-center mb-6">
+ <div className="w-[350px] md:w-[400px]">
+  <div className="flex justify-between items-center mb-4 md:mb-6">
   <h2 className="font-bold text-2xl">Skills</h2>
     <button className=" bg-background p-1 rounded-full" onClick={() => AddSkillBtn()}>
       <Plus size={22} />

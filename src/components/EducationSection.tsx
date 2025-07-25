@@ -31,15 +31,15 @@ export default function EducationSection() {
 
 
   return (
-<div className="w-[400px]">
-  <div className="flex justify-between items-center mb-6">
-  <h2 className="font-bold text-2xl">Education</h2>
+<div className="w-[350px] md:w-[400px]">
+  <div className="flex justify-between items-center mb-4 md:mb-6 ">
+  <h2 className="font-bold text-2xl ">Education</h2>
     <button className=" bg-background p-1 rounded-full" onClick={openAddModal}>
       <Plus size={22} />
     </button>
 
   </div>
-  <div className="bg-background p-3 rounded-2xl group relative">
+  <div className="bg-background p-2 md:p-3 rounded-2xl group relative">
     
 
 {resumeData?.education?.length ? (
@@ -47,7 +47,7 @@ export default function EducationSection() {
     <div>
     <div
       key={arrayIndex}
-      className="border-l-2 border-accent pl-4 space-y-1 mb-4"
+      className="border-l-2 border-accent pl-4 space-y-1 mb-2 md:mb-4"
     >
       <div className="flex items-center justify-between">
         <div>

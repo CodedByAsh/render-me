@@ -16,31 +16,31 @@ export default function ContactSection() {
 
    return (
      <div>
-       <div className="flex justify-between items-center mb-6">
+       <div className="flex md:justify-between items-center md:mb-6 mb-4 gap-4 md:gap-0">
          <h2 className="font-bold text-2xl">Contact</h2>
          <button
-           className="text-black mr-2 hover:text-accent transition duration-200"
+           className="text-black md:mr-2 hover:text-accent transition duration-200"
            onClick={openModal}
          >
-           <SquarePen />
+           <SquarePen  className="w-5 h-5 md:w-7 md:h-7"/>
          </button>
        </div>
 {contact ? (
-  <div className="space-y-3">
-    <div className="flex items-center gap-6">
+  <div className="space-y-1 md:space-y-3">
+    <div className="flex items-center gap-2 md:gap-6">
       {/* Phone Icon */}
-      <Phone size={25} className="text-black "  />
-      <span>{contact.phone}</span>
+      <Phone className="text-black w-5 h-5 md:w-7 md:h-7"  />
+      <span className="text-sm">{contact.phone}</span>
     </div>
-    <div className="flex items-center gap-6">
+    <div className="flex items-center gap-2 md:gap-6">
       {/* Email Icon */}
-      <Mail size={25} className="text-black " />
-      <span >{contact.email}</span>
+      <Mail className="text-black w-5 h-5 md:w-7 md:h-7 " />
+      <span className="text-sm">{contact.email}</span>
     </div>
-    <div className="flex items-center gap-6">
+    <div className="flex items-center gap-2 md:gap-6">
       {/* Location Icon */}
-      <MapPin size={25} className="text-black "  />
-      <span>{contact.address ? contact.address : "South Africa"}</span>
+      <MapPin className="text-black w-5 h-5 md:w-7 md:h-7"  />
+      <span className="text-sm">{contact.address ? contact.address : "South Africa"}</span>
     </div>
   </div>
 ) : (
