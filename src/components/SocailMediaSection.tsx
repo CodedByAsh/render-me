@@ -50,17 +50,17 @@ export default function SocialMediaSection() {
             target="_blank"
             rel="noopener noreferrer" className="flex gap-10 items-center "
           >
-            <img src={item.image} alt={item.url} className="w-10 h-10 rounded-xl" />
-            <h3 className="text-lg font-normal">{item.url}</h3>
+            <img src={`/${item.image}`} alt={item.url} className="w-10 h-10 rounded-xl" />
+            <h3 className="text-lg font-normal hover:text-accent transition duration-200">{item.url}</h3>
           </a>
           <div className="flex gap-3 ml-auto">
 
           <button className="text-black hover:text-accent transition duration-200"
           onClick={() => handleDeleted(index, resumeData!.socialMedia!, setSocialMedia )}>
-            <Trash2 />
+            <Trash2 size={18}/>
           </button>
           <button className="text-black hover:text-accent transition duration-200" onClick={() => openEditModal(index)}>
-            <SquarePen />
+            <SquarePen size={18}/>
           </button>
           </div>
         </div>

@@ -45,18 +45,18 @@ export default function HobbySection() {
     <div className="flex flex-col gap-6 justify-center">
       {hobbies.map((hobby, index) => (
         <div key={index} className="flex items-center gap-4 ">
-          <img src={hobby.icon} alt={hobby.name} className="w-15 h-15 p-2 bg-accent rounded-full"/>
+          <img src={`/${hobby.icon}`} alt={hobby.name} className="w-10 h-10 p-2 bg-accent rounded-full"/>
           <h3 className="text-lg font-normal">{hobby.name}</h3>
 
           <div className="flex items-center gap-2 ml-auto">
             <button className="text-black hover:text-accent transition duration-200"
             onClick={() => handleDeleted(index, hobbies, setHobbies)}>
             
-              <Trash2 />
+              <Trash2 size={18}/>
             </button>
             <button className="text-black hover:text-accent transition duration-200"
             onClick={() => handleEditModal(index)}>
-              <SquarePen />
+              <SquarePen size={18}/>
             </button>
           </div>
         </div>

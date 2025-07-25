@@ -51,7 +51,7 @@ const handleEditBtn = (index: number) => {
        </div>
 {resumeData?.experience && resumeData.experience.length > 0 ? (
   resumeData.experience.map((experience, index) => (
-    <div key={index} className="bg-background p-4 rounded-2xl space-y-4  mb-4">
+    <div key={index} className="bg-background p-4 rounded-2xl space-y-4  mb-6">
       <div>
         <div className="flex items-center gap-10">
            <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />         
@@ -59,12 +59,12 @@ const handleEditBtn = (index: number) => {
           <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
           <span className="font-medium text-gray-700 text-md">{experience.company}</span>
         </div>
-        <button className="mr-[-20px]  text-black hover:text-accent transition duration-200">
-          <Trash2 onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}/>
+        <button className="mr-[-20px]  text-black hover:text-accent transition duration-200" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
+          <Trash2  size={18}/>
         </button>
         <button className=" text-black  hover:text-accent transition duration-200"
         onClick={() => handleEditBtn(index)}>
-          <SquarePen />
+          <SquarePen size={18}/>
         </button>
           <div className="px-4 py-1 bg-accent rounded-2xl ml-auto">
             <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>

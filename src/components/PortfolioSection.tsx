@@ -15,7 +15,7 @@ export default function PortfolioSection() {
 
   return (
     <div >
-      <div className="flex justify-between items-center mb-10">
+      <div className="flex justify-between items-center mb-6">
         <h2 className="font-bold text-2xl">Portfolio</h2>
         <button
           className="text-black mr-2 hover:text-accent transition duration-200"
@@ -27,7 +27,7 @@ export default function PortfolioSection() {
     {portfolio ? (      <div className="space-y-1">
         <h3 className="text-xl font-bold">{portfolio.name}</h3>
         <p className="text-gray-600">{portfolio.creator}</p>
-        <a href={portfolio.link} target="_blank" rel="noopener noreferrer" className="text-accent underline break-all">
+        <a href={portfolio.link} target="_blank" rel="noopener noreferrer" className="text-black underline break-all">
           {portfolio.link}
         </a>
       </div>) : (

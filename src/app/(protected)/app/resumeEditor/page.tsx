@@ -15,13 +15,7 @@ export default function page() {
    <div className="grid grid-cols-3 py-15 max-w-7xl w-full mx-auto ">
       {/* Left column */}
       <div className="flex flex-col items-start gap-6 col-span-1">
-        <img
-          src="/Placehoder.png"
-          alt="Placeholder"
-          width={150}
-          height={150}
-          className="rounded-full"
-        />
+
         <PersonalInfoSection />
         <EducationSection />
         <SkillsSection />

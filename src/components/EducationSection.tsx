@@ -32,7 +32,7 @@ export default function EducationSection() {
 
   return (
 <div className="w-[400px]">
-  <div className="flex justify-between items-center mb-4">
+  <div className="flex justify-between items-center mb-6">
   <h2 className="font-bold text-2xl">Education</h2>
     <button className=" bg-background p-1 rounded-full" onClick={openAddModal}>
       <Plus size={22} />
@@ -57,15 +57,15 @@ export default function EducationSection() {
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
         </div>
-        <div className="flex items-start gap-2">
+        <div className="flex items-start justify-center gap-2">
       <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
-        <Trash2 />
+        <Trash2 size={18}/>
       </button>
       <button
         onClick={() => openEditModal(arrayIndex)}
         className=" text-black mr-2 hover:text-accent transition duration-200"
       >
-        <SquarePen />
+        <SquarePen size={18}/>
       </button>
 
         </div>

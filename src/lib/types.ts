@@ -1,7 +1,7 @@
 export type PersonalInfo = {
   name: string;
-  email: string;
-  contact: string;
+  title: string; 
+  profilePicture?: string; 
 };
 
 export type Education = {

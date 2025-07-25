@@ -36,7 +36,7 @@ export default function SkillsSection() {
 
   return (
  <div className="w-[400px]">
-  <div className="flex justify-between items-center mb-4">
+  <div className="flex justify-between items-center mb-6">
   <h2 className="font-bold text-2xl">Skills</h2>
     <button className=" bg-background p-1 rounded-full" onClick={() => AddSkillBtn()}>
       <Plus size={22} />
@@ -52,9 +52,9 @@ export default function SkillsSection() {
       className="flex items-center w-full gap-8 mb-5"
     >
       {/* Skill Icon */}
-      <img src={data.image} alt={data.title} className="w-8 h-8 rounded" />
+      <img src={`/${data.image}`} alt={data.title} className="w-8 h-8 rounded" />
       {/* Skill Title Centered */}
-      <span className="text-center font-semibold text-gray-800 w-25">{data.title}</span>
+      <span className="text-start font-semibold text-gray-800 w-25">{data.title}</span>
       {/* Percentage Bar */}
       <div className="flex items-center gap-2 w-25">
         <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">
@@ -71,12 +71,12 @@ export default function SkillsSection() {
         className="ml-auto text-black  hover:text-accent transition duration-200"
         title="Delete skill"
       >
-        <Trash2 />
+        <Trash2 size={18}/>
       </button>
       <button className="text-black  hover:text-accent transition duration-200"
         onClick={() => EditSkillBtn(arrayIndex)}
       >
-        <SquarePen />
+        <SquarePen size={18}/>
       </button>
       </div>
     </div>
