@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "./ui/button";
-import AboutForm from "./forms/AboutForm";
+
+import AboutForm from "../forms/AboutForm";
 import { SquarePen } from "lucide-react";
 
 export default function AboutSection() {

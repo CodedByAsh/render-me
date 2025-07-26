@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Plus, SquarePen } from "lucide-react";
-import PortfolioForm from "./forms/PortfolioForm";
+import PortfolioForm from "../forms/PortfolioForm";
 
 export default function PortfolioSection() {
   const { resumeData } = useResumeContext();
@@ -21,7 +21,7 @@ export default function PortfolioSection() {
           className="text-black md:mr-2 hover:text-accent transition duration-200"
           onClick={openModal}
         >
-          <SquarePen className="w-5 h-5 md:w-7 md:h-7" />
+          <SquarePen className="w-5 h-5 md:w-6 md:h-6" />
         </button>
       </div>
     {portfolio ? (      <div className="md:space-y-1">

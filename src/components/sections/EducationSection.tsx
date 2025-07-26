@@ -4,7 +4,7 @@ import { Plus, SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 
-import EducationForm from "./forms/EducationForm";
+import EducationForm from "../forms/EducationForm";
 import { handleDeleted } from "@/lib/utils";
 
 export default function EducationSection() {

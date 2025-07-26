@@ -4,8 +4,8 @@ import { useResumeContext } from "@/context/ResumeContext";
 
 import React, { useState } from "react";
 
-import { Button } from "./ui/button";
-import PersonalInfoForm from "./forms/PersonalInfoForm";
+import { Button } from "../ui/button";
+import PersonalInfoForm from "../forms/PersonalInfoForm";
 import { SquarePen } from "lucide-react";
 import { ResumeData } from "@/lib/types";
 

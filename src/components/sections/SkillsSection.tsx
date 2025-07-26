@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 
-import SkillsForm from "./forms/SkillsForm";
+import SkillsForm from "../forms/SkillsForm";
 import { Minus, Plus, Square, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
 import { set } from "date-fns";

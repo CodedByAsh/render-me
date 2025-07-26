@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import HobbyForm from "./forms/HobbyForm";
+import HobbyForm from "../forms/HobbyForm";
 import { Plus, Square, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export default function HobbySection() {
 
   return (
 
-     <div >
+     <div className="w-[350px] md:w-full">
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Hobbies & Interests</h2>
          <button

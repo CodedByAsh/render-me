@@ -1,6 +1,6 @@
 "use client"
 
-import PersonalInfoSection from "@/components/PersonalInfoSection";
+import PersonalInfoSection from "@/components/sections/PersonalInfoSection";
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 

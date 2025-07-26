@@ -35,7 +35,7 @@ export type Skill = {
 
 export type SocialMedia = {
 
-
+  name: string
   image: string; // URL to the platform's logo
   url: string;
 };
