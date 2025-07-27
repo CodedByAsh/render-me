@@ -35,7 +35,7 @@ export type Skill = {
 
 export type SocialMedia = {
 
-
+  name: string
   image: string; // URL to the platform's logo
   url: string;
 };
@@ -86,4 +86,9 @@ export type HandleDeletedProps = {
   index: number;
   section: keyof ResumeData;
   setter: (data: any[]) => void; // Generic setter for the section
+}
+
+
+export type publicRouteEditorProps = {
+  readOnly?: boolean;
 }

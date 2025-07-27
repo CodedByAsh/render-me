@@ -3,12 +3,13 @@
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 
-import SkillsForm from "./forms/SkillsForm";
+import SkillsForm from "../forms/SkillsForm";
 import { Minus, Plus, Square, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
 import { set } from "date-fns";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function SkillsSection() {
+export default function SkillsSection({readOnly}: publicRouteEditorProps) {
   const { resumeData, setSkills } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddMode, setIsAddMode] = useState(false);
@@ -35,12 +36,16 @@ export default function SkillsSection() {
 
 
   return (
- <div className="w-[400px]">
-  <div className="flex justify-between items-center mb-6">
+ <div className="w-[350px] md:w-[400px]">
+  <div className="flex justify-between items-center mb-4 md:mb-6">
   <h2 className="font-bold text-2xl">Skills</h2>
+  {!readOnly && (
     <button className=" bg-background p-1 rounded-full" onClick={() => AddSkillBtn()}>
       <Plus size={22} />
     </button>
+
+  )}
+
     </div>
   <div className="bg-background p-3 rounded-2xl group relative">
 
@@ -52,7 +57,7 @@ export default function SkillsSection() {
       className="flex items-center w-full gap-8 mb-5"
     >
       {/* Skill Icon */}
-      <img src={`/${data.image}`} alt={data.title} className="w-8 h-8 rounded" />
+      <img src={`/${data.image}.svg`} alt={data.title} className="w-8 h-8 rounded" />
       {/* Skill Title Centered */}
       <span className="text-start font-semibold text-gray-800 w-25">{data.title}</span>
       {/* Percentage Bar */}
@@ -64,7 +69,7 @@ export default function SkillsSection() {
           ></div>
         </div>
       </div>
-      {/* Delete Button */}
+      {!readOnly && (
       <div className="flex items-center ml-auto gap-4">
       <button
         onClick={() => handleDeleted(arrayIndex, skills, setSkills)}
@@ -79,6 +84,8 @@ export default function SkillsSection() {
         <SquarePen size={18}/>
       </button>
       </div>
+      )}
+
     </div>
   ))
 ) : (

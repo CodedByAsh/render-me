@@ -4,18 +4,14 @@ import { useResumeContext } from "@/context/ResumeContext";
 
 import React, { useState } from "react";
 
-import { Button } from "./ui/button";
-import PersonalInfoForm from "./forms/PersonalInfoForm";
+import { Button } from "../ui/button";
+import PersonalInfoForm from "../forms/PersonalInfoForm";
 import { SquarePen } from "lucide-react";
-import { ResumeData } from "@/lib/types";
+import { publicRouteEditorProps, ResumeData } from "@/lib/types";
 
 export default function PersonalInfoSection({
-  resumeData: propResumeData,
   readOnly = false,
-}: {
-  resumeData?: ResumeData;
-  readOnly?: boolean;
-} = {}) {
+}: publicRouteEditorProps) {
   const { resumeData, setPersonalInfo } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -27,35 +23,39 @@ export default function PersonalInfoSection({
 
   return (
     <div>
+     
+    <div className="flex justify-center md:justify-start">
       <img
-        src={`/${resumeData?.personalInfo?.profilePicture || "Placeholder.png"}`}
+        src={`/${resumeData?.personalInfo?.profilePicture || "Placeholder"}.png`}
         alt="Placeholder"
-        width={200}
-        height={200}
-        className="rounded-full mb-8"
+        
+        className="rounded-full mb-4 md:mb-8 w-40 h-40 md:w-[200px] md:h-[200px]"
       />
-      <div className="flex flex-col items-start justify-center mb-4 w-[400px]">
-        <div className="flex items-center justify-center gap-6">
-          {/* Only show edit button if not readOnly */}
+
+    </div>
+      <div className="flex md:flex-col items-center md:items-start justify-center md:mb-4 md:w-[400px]">
+        <div className="flex items-center justify-center gap-6 mb-4 md:mb-0">
+         
           {!readOnly && (
             <button
-              className="text-black mr-2 hover:text-accent transition duration-200"
+              className="text-black md:mr-2 hover:text-accent transition duration-200"
               onClick={openModal}
             >
               <SquarePen />
             </button>
           )}
-          <div className="py-1 bg-accent px-12 font-semibold text-sm mb-3 rounded-2xl">
+          <span className="py-1 bg-accent px-12 font-semibold text-sm md:mb-3 rounded-2xl">
             {jobtitle}
-          </div>
+          </span>
         </div>
-        <h1 className="font-bold text-4xl text-left">
+      </div>
+        <h1 className="font-bold  text-4xl text-center md:text-left">
           Hello, I'm <br />
           <span className="after:block after:w-full after:h-2 after:bg-accent after:rounded-full after:mt-3">
             {resumeData?.personalInfo?.name}
           </span>
         </h1>
-      </div>
+     
 
       {/* Modal only in editor mode */}
       {!readOnly && isModalOpen && (

@@ -18,6 +18,7 @@ export default function EducationForm({
   const { resumeData, setEducation } = useResumeContext();
   const [startDate, setStartDate] = useState<Date | undefined>();
   const [endDate, setEndDate] = useState<Date | undefined>();
+  const [isPresent, setIsPresent] = useState(false);
 
   const initialFormValue = isAddMode
     ? { school: "", degree: "", startDate: "", endDate: "" }
@@ -48,7 +49,7 @@ const onSubmit = async (data: Education) => {
   const payload = {
     ...data,
     startDate: startDate ? startDate.toISOString() : "",
-    endDate: endDate ? endDate.toISOString() : "",
+    endDate: isPresent ? "" : endDate ? endDate.toISOString() : "",
   };
   let updated: Education[];
   if (isAddMode) {
@@ -139,27 +140,46 @@ const onSubmit = async (data: Education) => {
   </Popover>
 </div>
 <div>
-  <label className="block text-sm font-medium text-gray-700 mb-1">
-    End Date
-  </label>
+  <div className="flex items-center mb-1">
+    <label className="block text-sm font-medium text-gray-700">
+      End Date
+    </label>
+    <label className="flex items-center text-sm ml-4">
+      <input
+        type="checkbox"
+        checked={isPresent}
+        onChange={e => {
+          setIsPresent(e.target.checked);
+          if (e.target.checked) setEndDate(undefined);
+        }}
+        className="mr-1"
+      />
+      Present
+    </label>
+  </div>
   <Popover>
     <PopoverTrigger asChild>
       <Button
-        
-        data-empty={!endDate}
-        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
+        data-empty={!endDate || isPresent}
+        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md"
         type="button"
+        disabled={isPresent}
       >
-        {endDate ? endDate.toLocaleDateString() : <span>Pick a date</span>}
+        {isPresent
+          ? <span>Present</span>
+          : endDate
+            ? endDate.toLocaleDateString()
+            : <span>Pick a date</span>
+        }
       </Button>
     </PopoverTrigger>
     <PopoverContent className="w-auto p-0">
-     <Calendar
-  mode="single"
-  selected={endDate}
-  captionLayout="dropdown" 
-  onSelect={setEndDate}
-/>
+      <Calendar
+        mode="single"
+        selected={endDate}
+        captionLayout="dropdown"
+        onSelect={setEndDate}
+      />
     </PopoverContent>
   </Popover>
 </div>

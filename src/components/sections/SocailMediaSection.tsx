@@ -2,16 +2,19 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "./ui/button";
-import SocialMediaForm from "./forms/SocialMediaForm";
+import { Button } from "../ui/button";
+import SocialMediaForm from "../forms/SocialMediaForm";
 import { Plus, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function SocialMediaSection() {
+export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
   const { resumeData, setSocialMedia } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddMode, setIsAddMode] = useState(false);
   const [editIndex, setEditIndex] = useState<number | null>(null);
+
+  const socialPlatformNames = ["GitHub", "LinkedIn", "Instagram"]
 
   const openAddModal = () => {
     setIsModalOpen(true); 
@@ -29,42 +32,47 @@ export default function SocialMediaSection() {
   const socialMedia = resumeData?.socialMedia || [];
 
   return (
-     <div className=" h-full">
+     <div className="w-[350px] md:w-full h-full">
        <div className="flex justify-between items-center mb-6">
-         <h2 className="font-bold text-2xl">Social Media</h2>
-         <button
+         <h2 className="font-bold text-2xl">Let's connect on Social Media</h2>
+         {
+!readOnly && (
+           <button
            className="bg-background  p-1 rounded-full"
            onClick={() => openAddModal()}
          >
            <Plus size={22} />
          </button>
+)
+         }
+
        </div>
 <div className="bg-background px-8 py-8 rounded-2xl ">
   {socialMedia.length > 0 ? (
-    <div>
-      {socialMedia.map((item, index) => (
-        <div key={index} className="flex items-center mb-5">
-          
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer" className="flex gap-10 items-center "
-          >
-            <img src={`/${item.image}`} alt={item.url} className="w-10 h-10 rounded-xl" />
-            <h3 className="text-lg font-normal hover:text-accent transition duration-200">{item.url}</h3>
-          </a>
-          <div className="flex gap-3 ml-auto">
+    <div className="flex gap-10 items-center justify-center">
+{socialMedia.map((item, index) => (
 
-          <button className="text-black hover:text-accent transition duration-200"
-          onClick={() => handleDeleted(index, resumeData!.socialMedia!, setSocialMedia )}>
-            <Trash2 size={18}/>
-          </button>
-          <button className="text-black hover:text-accent transition duration-200" onClick={() => openEditModal(index)}>
-            <SquarePen size={18}/>
-          </button>
-          </div>
-        </div>
-      ))}
+  <div key={index} className="flex flex-col items-center justify-center">
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex gap-10 items-center"
+    >
+      <img src={`/${item.image}`} alt={item.name} className="w-18 h-18 rounded-xl" />
+
+    </a>
+    <div className="flex gap-4 mt-2">
+      <button className="text-black hover:text-accent transition duration-200"
+        onClick={() => handleDeleted(index, resumeData!.socialMedia!, setSocialMedia)}>
+        <Trash2 size={18}/>
+      </button>
+      <button className="text-black hover:text-accent transition duration-200" onClick={() => openEditModal(index)}>
+        <SquarePen size={18}/>
+      </button>
+    </div>
+  </div>
+))}
     </div>
   ) : (
     <p className="text-gray-500">No social media links added yet.</p>

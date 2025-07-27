@@ -4,12 +4,12 @@ import { Plus, SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 
-import EducationForm from "./forms/EducationForm";
+import EducationForm from "../forms/EducationForm";
 import { handleDeleted } from "@/lib/utils";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function EducationSection() {
+export default function EducationSection({ readOnly }: publicRouteEditorProps) {
 
-  
   const { resumeData, setEducation } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddMode, setIsAddMode] = useState(false);
@@ -31,15 +31,19 @@ export default function EducationSection() {
 
 
   return (
-<div className="w-[400px]">
-  <div className="flex justify-between items-center mb-6">
-  <h2 className="font-bold text-2xl">Education</h2>
+<div className="w-[350px] md:w-[400px]">
+  <div className="flex justify-between items-center mb-4 md:mb-6 ">
+  <h2 className="font-bold text-2xl ">Education & Courses</h2>
+  {!readOnly && (
+
     <button className=" bg-background p-1 rounded-full" onClick={openAddModal}>
       <Plus size={22} />
     </button>
 
+  )}
+
   </div>
-  <div className="bg-background p-3 rounded-2xl group relative">
+  <div className="bg-background p-2 md:p-3 rounded-2xl group relative">
     
 
 {resumeData?.education?.length ? (
@@ -47,16 +51,17 @@ export default function EducationSection() {
     <div>
     <div
       key={arrayIndex}
-      className="border-l-2 border-accent pl-4 space-y-1 mb-4"
+      className="border-l-2 border-accent pl-4 space-y-1 mb-2 md:mb-4"
     >
       <div className="flex items-center justify-between">
         <div>
-      <div className="bg-accent w-25 p-1 rounded-2xl text-center text-sm">
-        {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : ""}
+      <div className="bg-accent w-30 p-1 rounded-2xl text-center text-sm">
+        {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : "Present"}
       </div>
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
         </div>
+        {!readOnly && (
         <div className="flex items-start justify-center gap-2">
       <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
         <Trash2 size={18}/>
@@ -69,6 +74,7 @@ export default function EducationSection() {
       </button>
 
         </div>
+        )}
       </div>
 
 

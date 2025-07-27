@@ -90,7 +90,7 @@ const onSubmit = async (data: SkillInput) => {
             {...register("image", { required: "Icon is required" })}
             type="text"
             className="w-full border border-gray-300 rounded-md p-2"
-            placeholder="image.png"
+            placeholder="skill"
           />
           {errors.image && (
             <span className="text-red-500 text-sm">{errors.image.message}</span>
