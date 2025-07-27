@@ -5,8 +5,9 @@ import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "../ui/button";
 import ContactForm from "../forms/ContactForm";
 import { Mail, MapPin, Phone, SquarePen } from "lucide-react";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function ContactSection() {
+export default function ContactSection({readOnly}: publicRouteEditorProps) {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -18,12 +19,15 @@ export default function ContactSection() {
      <div>
        <div className="flex md:justify-between items-center md:mb-6 mb-4 gap-4 md:gap-0">
          <h2 className="font-bold text-2xl">Contact</h2>
+         {!readOnly && (
          <button
            className="text-black md:mr-2 hover:text-accent transition duration-200"
            onClick={openModal}
          >
            <SquarePen  className="w-5 h-5 md:w-6 md:h-6"/>
          </button>
+         )}
+
        </div>
 {contact ? (
   <div className="space-y-1 md:space-y-3">

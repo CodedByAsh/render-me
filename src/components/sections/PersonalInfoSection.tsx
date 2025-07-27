@@ -7,15 +7,11 @@ import React, { useState } from "react";
 import { Button } from "../ui/button";
 import PersonalInfoForm from "../forms/PersonalInfoForm";
 import { SquarePen } from "lucide-react";
-import { ResumeData } from "@/lib/types";
+import { publicRouteEditorProps, ResumeData } from "@/lib/types";
 
 export default function PersonalInfoSection({
-  resumeData: propResumeData,
   readOnly = false,
-}: {
-  resumeData?: ResumeData;
-  readOnly?: boolean;
-} = {}) {
+}: publicRouteEditorProps) {
   const { resumeData, setPersonalInfo } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -30,7 +26,7 @@ export default function PersonalInfoSection({
      
     <div className="flex justify-center md:justify-start">
       <img
-        src={`/${resumeData?.personalInfo?.profilePicture || "Placeholder.png"}`}
+        src={`/${resumeData?.personalInfo?.profilePicture || "Placeholder"}.png`}
         alt="Placeholder"
         
         className="rounded-full mb-4 md:mb-8 w-40 h-40 md:w-[200px] md:h-[200px]"

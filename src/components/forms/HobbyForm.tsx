@@ -91,6 +91,7 @@ export default function HobbyForm({
           <input
             {...register("icon")}
             className="w-full border border-gray-300 rounded-md p-2"
+            placeholder="Hobby"
 
           />
         </div>

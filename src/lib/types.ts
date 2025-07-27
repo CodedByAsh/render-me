@@ -87,3 +87,8 @@ export type HandleDeletedProps = {
   section: keyof ResumeData;
   setter: (data: any[]) => void; // Generic setter for the section
 }
+
+
+export type publicRouteEditorProps = {
+  readOnly?: boolean;
+}

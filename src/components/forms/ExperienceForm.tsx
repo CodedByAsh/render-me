@@ -19,12 +19,15 @@ export default function ExperienceForm({
 }) {
   const { resumeData, setExperience } = useResumeContext();
 
+  
 
 const initial: Experience = isAddMode
   ? { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" }
   : resumeData?.experience && editIndex !== null
     ? resumeData.experience[editIndex]
     : { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" };
+
+  const [isPresent, setIsPresent] = useState(!initial.endDate);
 
   const [startDate, setStartDate] = useState<Date | undefined>(
   initial.startDate ? new Date(initial.startDate) : undefined
@@ -52,7 +55,7 @@ const onSubmit = async (data: Experience) => {
   const payload = {
     ...data,
     startDate: startDate ? startDate.toISOString() : "",
-    endDate: endDate ? endDate.toISOString() : "",
+    endDate: isPresent ? "" : endDate ? endDate.toISOString() : "",
   };
 
   let updated: Experience[] = [];
@@ -91,13 +94,13 @@ const onSubmit = async (data: Experience) => {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
   <label className="block text-sm font-medium text-gray-700 mb-1">
-    Company Logo (filename in /public)
+    Company Logo
   </label>
   <input
     {...register("CompanyLogo")}
     type="text"
     className="w-full border border-gray-300 rounded-md p-2"
-    placeholder="image.png"
+    placeholder="company name"
   />
 </div>
         <div>
@@ -155,30 +158,51 @@ const onSubmit = async (data: Experience) => {
     </PopoverContent>
   </Popover>
 </div>
-              <div>
-  <label className="block text-sm font-medium text-gray-700 mb-1">
-    End Date
-  </label>
-  <Popover>
-    <PopoverTrigger asChild>
-      <Button
-        
-        data-empty={!endDate}
-        className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md "
-        type="button"
-      >
-        {endDate ? endDate.toLocaleDateString() : <span>Pick a date</span>}
-      </Button>
-    </PopoverTrigger>
-    <PopoverContent className="w-auto p-0">
-     <Calendar
-  mode="single"
-  selected={endDate}
-  captionLayout="dropdown" 
-  onSelect={setEndDate}
-/>
-    </PopoverContent>
-  </Popover>
+<div>
+  <div className="flex items-center mb-1">
+    <label className="block text-sm font-medium text-gray-700">
+      End Date
+    </label>
+    <label className="flex items-center text-sm ml-4">
+      <input
+        type="checkbox"
+        checked={isPresent}
+        onChange={e => {
+          setIsPresent(e.target.checked);
+          if (e.target.checked) setEndDate(undefined);
+        }}
+        className="mr-1"
+      />
+      Present
+    </label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          data-empty={!endDate || isPresent}
+          className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal border border-gray-300 rounded-md"
+          type="button"
+          disabled={isPresent}
+        >
+          {isPresent
+            ? <span>Present</span>
+            : endDate
+              ? endDate.toLocaleDateString()
+              : <span>Pick a date</span>
+          }
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-auto p-0">
+        <Calendar
+          mode="single"
+          selected={endDate}
+          captionLayout="dropdown"
+          onSelect={setEndDate}
+        />
+      </PopoverContent>
+    </Popover>
+  </div>
 </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">

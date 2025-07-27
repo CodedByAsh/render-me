@@ -4,8 +4,9 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Plus, SquarePen } from "lucide-react";
 import PortfolioForm from "../forms/PortfolioForm";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function PortfolioSection() {
+export default function PortfolioSection({readOnly}: publicRouteEditorProps) {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -17,12 +18,16 @@ export default function PortfolioSection() {
     <div >
       <div className="flex md:justify-between items-center mb-4 md:mb-6 gap-4 md:gap-0 ">
         <h2 className="font-bold text-2xl">Portfolio</h2>
+        {!readOnly && (
         <button
           className="text-black md:mr-2 hover:text-accent transition duration-200"
           onClick={openModal}
         >
           <SquarePen className="w-5 h-5 md:w-6 md:h-6" />
         </button>
+
+        )}
+
       </div>
     {portfolio ? (      <div className="md:space-y-1">
         <h3 className="text-md md:text-xl font-bold">{portfolio.name}</h3>

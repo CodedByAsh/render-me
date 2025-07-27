@@ -5,8 +5,9 @@ import { useResumeContext } from "@/context/ResumeContext";
 
 import AboutForm from "../forms/AboutForm";
 import { SquarePen } from "lucide-react";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function AboutSection() {
+export default function AboutSection({readOnly}: publicRouteEditorProps) {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -18,12 +19,18 @@ export default function AboutSection() {
      <div className="h-full w-[350px] md:w-full">
        <div className="flex justify-between items-center mb-4 md:mb-6 ">
          <h2 className="font-bold text-2xl">Profile</h2>
+         {
+          !readOnly && (
          <button
            className="text-black mr-2 hover:text-accent transition duration-200"
            onClick={openModal}
          >
            <SquarePen />
          </button>
+
+          )
+         }
+
        </div>
       {/* Display Current Data */}
       {/* {about?.summary ? ( */}

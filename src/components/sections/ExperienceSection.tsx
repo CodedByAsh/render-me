@@ -6,8 +6,9 @@ import { Button } from "../ui/button";
 import ExperienceForm from "../forms/ExperienceForm";
 import { Plus, Square, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
+import { publicRouteEditorProps } from "@/lib/types";
 
-export default function ExperienceSection() {
+export default function ExperienceSection({readOnly}: publicRouteEditorProps) {
   const { resumeData, setExperience } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddMode, setIsAddMode] = useState(false);
@@ -42,12 +43,15 @@ const handleEditBtn = (index: number) => {
      <div className="w-[350px] md:w-full">
        <div className="flex justify-between items-center mb-4 md:mb-6 ">
          <h2 className="font-bold text-2xl">Experience</h2>
+         {!readOnly && (
          <button
            className="bg-background p-1 rounded-full"
            onClick={() => AddBtnFunc()}
          >
            <Plus size={20} />
          </button>
+         )}
+
        </div>
 {resumeData?.experience && resumeData.experience.length > 0 ? (
   resumeData.experience.map((experience, index) => (
@@ -56,7 +60,7 @@ const handleEditBtn = (index: number) => {
 {/* Mobile layout: image and date at top */}
 <div className="flex flex-col md:hidden">
   <div className="flex justify-between items-start mb-2">
-    <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />
+    <img src={`/${experience.CompanyLogo}.png`} alt={`${experience.company} logo`} className="w-12 h-10" />
     <div className="px-4 py-1 bg-accent rounded-2xl text-sm flex items-center">
       <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>
     </div>
@@ -67,6 +71,8 @@ const handleEditBtn = (index: number) => {
       <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
       <span className="font-medium text-gray-700 text-md">{experience.company}</span>
     </div>
+    {!readOnly && (
+
     <div className="flex gap-2 ml-2">
       <button className="text-black hover:text-accent transition duration-200" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
         <Trash2 size={18} />
@@ -75,22 +81,29 @@ const handleEditBtn = (index: number) => {
         <SquarePen size={18} />
       </button>
     </div>
+    )}
+
   </div>
 </div>
 
 {/* Desktop layout: everything inline as before */}
 <div className="hidden md:flex items-center gap-10  ">
-  <img src={experience.CompanyLogo} alt={`${experience.company} logo`} className="w-12 h-10" />
+  <img src={`/${experience.CompanyLogo}.png`} alt={`${experience.company} logo`} className="w-12 h-12" />
   <div className="flex flex-col items-start">
     <span className="text-gray-700 flex-1 text-xl font-bold">{experience.position}</span>
     <span className="font-medium text-gray-700 text-md">{experience.company}</span>
   </div>
-  <button className="mr-[-20px] text-black hover:text-accent transition duration-200" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
+      {!readOnly && (
+        <div className="flex gap-10">
+     <button className="mr-[-20px] text-black hover:text-accent transition duration-200" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
     <Trash2 size={18} />
   </button>
   <button className="text-black hover:text-accent transition duration-200" onClick={() => handleEditBtn(index)}>
     <SquarePen size={18} />
   </button>
+        </div>
+      )}
+
   <div className="px-4 py-1 bg-accent rounded-2xl ml-auto">
     <span>{formatDate(experience.startDate)} - {formatDate(experience.endDate)}</span>
   </div>
