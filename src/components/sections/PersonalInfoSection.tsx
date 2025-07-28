@@ -4,15 +4,14 @@ import { useResumeContext } from "@/context/ResumeContext";
 
 import React, { useState } from "react";
 
-import { Button } from "../ui/button";
 import PersonalInfoForm from "../forms/PersonalInfoForm";
 import { SquarePen } from "lucide-react";
-import { publicRouteEditorProps, ResumeData } from "@/lib/types";
+import { publicRouteEditorProps } from "@/lib/types";
 
 export default function PersonalInfoSection({
   readOnly = false,
 }: publicRouteEditorProps) {
-  const { resumeData, setPersonalInfo } = useResumeContext();
+  const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => {
@@ -50,7 +49,7 @@ export default function PersonalInfoSection({
         </div>
       </div>
         <h1 className="font-bold  text-4xl text-center md:text-left">
-          Hello, I'm <br />
+          Hello, I&apos;m <br />
           <span className="after:block after:w-full after:h-2 after:bg-accent after:rounded-full after:mt-3">
             {resumeData?.personalInfo?.name}
           </span>

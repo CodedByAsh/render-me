@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Hobby } from "@/lib/types";
@@ -17,12 +17,15 @@ export default function HobbyForm({
 }) {
   const { resumeData, setHobbies } = useResumeContext();
 
-  // We'll just edit the first hobby entry for simplicity.
-    const initial = isAddMode
-    ? { name: "", icon: "" }
-    : resumeData?.hobbies && editIndex !== null
-      ? resumeData.hobbies[editIndex]
-      : { name: "", icon: "" };
+  const initial = useMemo(
+    () =>
+      isAddMode
+        ? { name: "", icon: "" }
+        : resumeData?.hobbies && editIndex !== null
+        ? resumeData.hobbies[editIndex]
+        : { name: "", icon: "" },
+    [isAddMode, resumeData?.hobbies, editIndex]
+  );
 
   const {
     register,
@@ -35,7 +38,7 @@ export default function HobbyForm({
 
   useEffect(() => {
     reset(initial);
-  }, [reset]);
+  }, [reset, initial]);
 
   const onSubmit = async (data: Hobby) => {
     let updated: Hobby[];
@@ -62,7 +65,9 @@ export default function HobbyForm({
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold">{isAddMode ? "Add Hobby" : "Edit Hobby"}</h3>
+        <h3 className="text-lg font-semibold">
+          {isAddMode ? "Add Hobby" : "Edit Hobby"}
+        </h3>
         <button
           onClick={closeModal}
           className="text-gray-500 hover:text-gray-700"
@@ -92,7 +97,6 @@ export default function HobbyForm({
             {...register("icon")}
             className="w-full border border-gray-300 rounded-md p-2"
             placeholder="Hobby"
-
           />
         </div>
         <div className="flex gap-2 pt-4">

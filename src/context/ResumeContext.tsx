@@ -37,7 +37,7 @@ const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
 
 export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
   const [resumeData, setResumeData] = useState<ResumeData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
   const { user } = useAuth();
 
   // Data fetch from database when componenet mounts
@@ -51,8 +51,8 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
           const data = await resp.json();
           setResumeData(data);
         }
-      } catch (error) {
-        console.log("No data was found", error);
+      } catch (_error) {
+        console.log("No data was found", _error);
       } finally {
         setLoading(false);
       }

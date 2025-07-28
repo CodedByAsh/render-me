@@ -10,7 +10,7 @@ import SkillsSection from "@/components/sections/SkillsSection";
 import SocialMediaSection from "@/components/sections/SocailMediaSection";
 import React from "react";
 
-export default function page() {
+export default function ResumeEditor() {
   return (
    <div className="md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
       {/* Left column */}

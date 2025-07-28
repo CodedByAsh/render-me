@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { SocialMedia } from "@/lib/types";
@@ -18,7 +18,15 @@ export default function SocialMediaForm({
   const { resumeData, setSocialMedia } = useResumeContext();
 
   // We'll just edit the first social media entry for simplicity.
-  const initial = isAddMode ? { image: "", url: "" } : resumeData?.socialMedia ? resumeData.socialMedia[editIndex!] : { image: "", url: "" };
+  const initial = useMemo(
+    () =>
+      isAddMode
+        ? { image: "", url: "" }
+        : resumeData?.socialMedia && editIndex !== null
+        ? resumeData.socialMedia[editIndex]
+        : { image: "", url: "" },
+    [isAddMode, resumeData?.socialMedia, editIndex]
+  );
 
   const {
     register,
@@ -30,26 +38,24 @@ export default function SocialMediaForm({
   });
 
   useEffect(() => {
-    if (resumeData?.socialMedia && resumeData.socialMedia.length > 0) {
-      reset(initial);
+    reset(initial);
+  }, [reset, initial]);
+
+  const onSubmit = async (data: SocialMedia) => {
+    let updated: SocialMedia[];
+    if (isAddMode) {
+      updated = resumeData?.socialMedia ? [...resumeData.socialMedia, data] : [data];
+    } else if (resumeData?.socialMedia && editIndex !== null) {
+      updated = resumeData.socialMedia.map((item, idx) =>
+        idx === editIndex ? data : item
+      );
+    } else {
+      updated = [data];
     }
-  }, [resumeData?.socialMedia, reset]);
 
-const onSubmit = async (data: SocialMedia) => {
-  let updated: SocialMedia[];
-  if (isAddMode) {
-    updated = resumeData?.socialMedia ? [...resumeData.socialMedia, data] : [data];
-  } else if (resumeData?.socialMedia && editIndex !== null) {
-    updated = resumeData.socialMedia.map((item, idx) =>
-      idx === editIndex ? data : item
-    );
-  } else {
-    updated = [data];
-  }
-
-  await setSocialMedia(updated);
-  setIsModalOpen(false);
-};
+    await setSocialMedia(updated);
+    setIsModalOpen(false);
+  };
 
   const closeModal = () => {
     setIsModalOpen(false);

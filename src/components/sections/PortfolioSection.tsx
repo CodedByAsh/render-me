@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Plus, SquarePen } from "lucide-react";
+import { SquarePen } from "lucide-react";
 import PortfolioForm from "../forms/PortfolioForm";
 import { publicRouteEditorProps } from "@/lib/types";
 

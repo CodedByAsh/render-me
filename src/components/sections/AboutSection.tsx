@@ -13,7 +13,7 @@ export default function AboutSection({readOnly}: publicRouteEditorProps) {
 
   const openModal = () => setIsModalOpen(true);
 
-  const about = resumeData?.about;
+
 
   return (
      <div className="h-full w-[350px] md:w-full">
@@ -32,8 +32,7 @@ export default function AboutSection({readOnly}: publicRouteEditorProps) {
          }
 
        </div>
-      {/* Display Current Data */}
-      {/* {about?.summary ? ( */}
+
       <div className="bg-background p-2 md:p-4 rounded-2xl space-y-4">
       <p className="text-gray-900">
         {resumeData?.about?.summary ||
@@ -41,8 +40,6 @@ export default function AboutSection({readOnly}: publicRouteEditorProps) {
       </p>
       </div>
 
-      {/* ) : (<div className="text-gray-500">No about information added yet.</div> */}
-      {/* )} */}
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-overlay/50 bg-opacity-50 flex items-center justify-center z-50">

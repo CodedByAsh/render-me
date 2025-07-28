@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 import HobbyForm from "../forms/HobbyForm";
-import { Plus, Square, SquarePen, Trash2 } from "lucide-react";
+import { Plus, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
 import { publicRouteEditorProps } from "@/lib/types";
 
@@ -13,7 +13,6 @@ export default function HobbySection({readOnly}: publicRouteEditorProps) {
   const [isAddMode, setIsAddMode] = useState(false);
   const [editIndex, setEditIndex] = useState<number | null>(null);
 
-  const openModal = () => setIsModalOpen(true);
 
   const hobbies = resumeData?.hobbies || [];
 

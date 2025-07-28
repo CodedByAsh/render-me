@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
 
 import SkillsForm from "../forms/SkillsForm";
-import { Minus, Plus, Square, SquarePen, Trash2 } from "lucide-react";
+import { Plus,  SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
-import { set } from "date-fns";
+
 import { publicRouteEditorProps } from "@/lib/types";
 
 export default function SkillsSection({readOnly}: publicRouteEditorProps) {
@@ -16,7 +16,6 @@ export default function SkillsSection({readOnly}: publicRouteEditorProps) {
   const [editIndex, setEditIndex] = useState<number | null>(null);
 
 
-  const openModal = () => setIsModalOpen(true);
 
 
   const AddSkillBtn = () => {
