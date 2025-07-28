@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "../ui/button";
+
 import ExperienceForm from "../forms/ExperienceForm";
-import { Plus, Square, SquarePen, Trash2 } from "lucide-react";
+import { Plus, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
 import { publicRouteEditorProps } from "@/lib/types";
 
@@ -15,9 +15,7 @@ export default function ExperienceSection({readOnly}: publicRouteEditorProps) {
   const [editIndex, setEditIndex] = useState<number | null>(null);
 
 
- const openModal = () => {
-  setIsModalOpen(true);
-};
+
 
 const AddBtnFunc = () => {
   setIsAddMode(true);

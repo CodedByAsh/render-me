@@ -1,29 +1,42 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { HandleDeletedProps, ResumeData } from "./types";
-import { useResumeContext } from "@/context/ResumeContext";
+import { ResumeData } from "./types";
+
 
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const getEmptyResumeData = () => {
+export function getEmptyResumeData(): ResumeData {
   return {
-    personalInfo: { name: "", email: "", contact: "" },
+    personalInfo: {
+      name: "",
+      title: "", // <-- must be present!
+      profilePicture: "",
+    },
     education: [],
     experience: [],
     projects: [],
     skills: [],
     socialMedia: [],
-    contact: { phone: "", email: "", address: "" },
-    portfolio: { name: "", creator: "", link: "" },
-    about: { summary: "" },
+    contact: {
+      phone: "",
+      email: "",
+      address: "",
+    },
+    portfolio: {
+      name: "",
+      creator: "",
+      link: "",
+    },
+    about: {
+      summary: "",
+    },
     expertise: [],
     hobbies: [],
   };
-};
-
+}
 
 export const handleDeleted = <T>(
   index: number,

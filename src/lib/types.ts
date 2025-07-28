@@ -82,11 +82,11 @@ export type ResumeData = {
   hobbies?: Hobby[];
 };
 
-export type HandleDeletedProps = {
+export type HandleDeletedProps<T = unknown> = {
   index: number;
   section: keyof ResumeData;
-  setter: (data: any[]) => void; // Generic setter for the section
-}
+  setter: (data: T[]) => void;
+};
 
 
 export type publicRouteEditorProps = {

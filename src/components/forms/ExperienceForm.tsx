@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Experience } from "@/lib/types";
@@ -21,11 +21,13 @@ export default function ExperienceForm({
 
   
 
-const initial: Experience = isAddMode
-  ? { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" }
-  : resumeData?.experience && editIndex !== null
-    ? resumeData.experience[editIndex]
-    : { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" };
+const initial: Experience = useMemo(() => (
+  isAddMode
+    ? { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" }
+    : resumeData?.experience && editIndex !== null
+      ? resumeData.experience[editIndex]
+      : { company: "", position: "", startDate: "", endDate: "", description: "", CompanyLogo: "" }
+), [isAddMode, resumeData?.experience, editIndex]);
 
   const [isPresent, setIsPresent] = useState(!initial.endDate);
 
@@ -49,7 +51,7 @@ useEffect(() => {
   reset(initial);
   setStartDate(initial.startDate ? new Date(initial.startDate) : undefined);
   setEndDate(initial.endDate ? new Date(initial.endDate) : undefined);
-}, [isAddMode, editIndex, resumeData?.experience, reset]);
+}, [initial, reset]);
 
 const onSubmit = async (data: Experience) => {
   const payload = {

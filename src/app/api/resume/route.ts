@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Resume not found" }, { status: 404 });
     }
     return NextResponse.json(docSnap.data(), { status: 200 });
-  } catch (error) {
+  } catch (_error) {
     return NextResponse.json(
       { error: "Failed to retrieve resume" },
       { status: 500 }
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     await setDoc(resumeRef, formData, { merge: true });
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch (_error) {
     return NextResponse.json(
       { error: "Failed to upload data" },
       { status: 500 }

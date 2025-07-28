@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "../ui/button";
 import ContactForm from "../forms/ContactForm";
 import { Mail, MapPin, Phone, SquarePen } from "lucide-react";
 import { publicRouteEditorProps } from "@/lib/types";

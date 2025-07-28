@@ -1,8 +1,8 @@
 import React from "react";
-import EditFormPopup from "./EditFormPopup";
+
 
 export default function ContentBlock({
-  displayData,
+
   children,
 }: {
   children: React.ReactNode;

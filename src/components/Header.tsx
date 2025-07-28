@@ -12,7 +12,7 @@ export default function Header() {
     <div className="flex justify-between w-[100vw] md:px-82 h-[70px] sticky py-4 top-0  shadow-xs items-center bg-white">
       <div>
         <p className="text-[20px]">
-          Render <span className="font-bold text-blue-400">Me</span>
+          Render <span className="font-bold text-accent">Me</span>
         </p>
       </div>
       <div>

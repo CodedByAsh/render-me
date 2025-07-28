@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useResumeContext } from "@/context/ResumeContext";
-import { Button } from "../ui/button";
+
 import SocialMediaForm from "../forms/SocialMediaForm";
 import { Plus, SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
@@ -14,7 +14,6 @@ export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
   const [isAddMode, setIsAddMode] = useState(false);
   const [editIndex, setEditIndex] = useState<number | null>(null);
 
-  const socialPlatformNames = ["GitHub", "LinkedIn", "Instagram"]
 
   const openAddModal = () => {
     setIsModalOpen(true); 
@@ -34,7 +33,7 @@ export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
   return (
      <div className="w-[350px] md:w-full h-full">
        <div className="flex justify-between items-center mb-6">
-         <h2 className="font-bold text-2xl">Let's connect on Social Media</h2>
+         <h2 className="font-bold text-2xl">Let&#39;s connect on Social Media</h2>
          {
 !readOnly && (
            <button

@@ -48,7 +48,7 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
 
 {resumeData?.education?.length ? (
   resumeData.education.map((data, arrayIndex) => (
-    <div>
+
     <div
       key={arrayIndex}
       className="border-l-2 border-accent pl-4 space-y-1 mb-2 md:mb-4"
@@ -79,8 +79,7 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
 
 
     </div>
-    
-    </div>
+
   ))
 ) : (
   <div className="text-gray-500">No education information added yet.</div>

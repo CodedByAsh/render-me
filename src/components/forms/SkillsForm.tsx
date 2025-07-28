@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Button } from "../ui/button";
@@ -22,11 +22,15 @@ export default function SkillsForm({
   editIndex: number | null;
 }) {
   const { resumeData, setSkills } = useResumeContext();
-    const initialFormValue = isAddMode
-    ? { image: "", title: "", level: 0 }
-    : resumeData?.skills && editIndex !== null
-      ? resumeData.skills[editIndex]
-      : { image: "", title: "", level: 0 };
+  const initialFormValue = useMemo(
+    () =>
+      isAddMode
+        ? { image: "", title: "", level: 0 }
+        : resumeData?.skills && editIndex !== null
+        ? resumeData.skills[editIndex]
+        : { image: "", title: "", level: 0 },
+    [isAddMode, resumeData?.skills, editIndex]
+  );
 
   const heading = isAddMode ? "Add Skill" : "Edit Skill";
 
@@ -39,31 +43,31 @@ export default function SkillsForm({
     defaultValues: initialFormValue,
   });
 
-useEffect(() => {
-  reset(initialFormValue);
-}, [reset]);
+  useEffect(() => {
+    reset(initialFormValue);
+  }, [reset, initialFormValue]);
 
-const onSubmit = async (data: SkillInput) => {
-  const newSkill: Skill = {
-    image: data.image,
-    title: data.title,
-    level: Number(data.level),
+  const onSubmit = async (data: SkillInput) => {
+    const newSkill: Skill = {
+      image: data.image,
+      title: data.title,
+      level: Number(data.level),
+    };
+
+    let updatedSkills: Skill[];
+    if (isAddMode) {
+      updatedSkills = resumeData?.skills ? [...resumeData.skills, newSkill] : [newSkill];
+    } else if (resumeData?.skills && editIndex !== null) {
+      updatedSkills = resumeData.skills.map((item, idx) =>
+        idx === editIndex ? newSkill : item
+      );
+    } else {
+      updatedSkills = [newSkill];
+    }
+
+    await setSkills(updatedSkills);
+    setIsModalOpen(false);
   };
-
-  let updatedSkills: Skill[];
-  if (isAddMode) {
-    updatedSkills = resumeData?.skills ? [...resumeData.skills, newSkill] : [newSkill];
-  } else if (resumeData?.skills && editIndex !== null) {
-    updatedSkills = resumeData.skills.map((item, idx) =>
-      idx === editIndex ? newSkill : item
-    );
-  } else {
-    updatedSkills = [newSkill];
-  }
-
-  await setSkills(updatedSkills);
-  setIsModalOpen(false);
-};
 
   const closeModal = () => {
     setIsModalOpen(false);
@@ -71,7 +75,7 @@ const onSubmit = async (data: SkillInput) => {
   };
 
   return (
- <>
+    <>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold">{heading}</h3>
         <button

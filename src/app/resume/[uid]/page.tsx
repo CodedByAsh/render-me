@@ -12,7 +12,7 @@ import SocialMediaSection from "@/components/sections/SocailMediaSection";
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
-export default function page() {
+export default function Page() {
 
   const { uid } = useParams();
   const [resumeData, setResumeData] = useState(null);
