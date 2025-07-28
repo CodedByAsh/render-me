@@ -61,6 +61,7 @@ export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
       <img src={`/${item.image}`} alt={item.name} className="w-18 h-18 rounded-xl" />
 
     </a>
+    {!readOnly && (
     <div className="flex gap-4 mt-2">
       <button className="text-black hover:text-accent transition duration-200"
         onClick={() => handleDeleted(index, resumeData!.socialMedia!, setSocialMedia)}>
@@ -70,6 +71,8 @@ export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
         <SquarePen size={18}/>
       </button>
     </div>
+    )}
+
   </div>
 ))}
     </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import ResumeEditorBtn from "@/components/ResumeEditorBtn";
 import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
 import EducationSection from "@/components/sections/EducationSection";
@@ -28,7 +29,10 @@ export default function Page() {
 
 
     return (
-   <div className="md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
+   <div className=" md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
+    <div className="absolute top-5 right-4 z-10 ">
+      <ResumeEditorBtn />
+    </div>
       {/* Left column */}
       <div className="flex flex-col items-center md:items-start gap-4 md:col-span-1">
 

@@ -1,4 +1,5 @@
 
+import PublicResumeBtn from "@/components/PublicResumeBtn";
 import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
 import EducationSection from "@/components/sections/EducationSection";
@@ -12,10 +13,14 @@ import React from "react";
 
 export default function ResumeEditor() {
   return (
-   <div className="md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
+   <div className=" md:grid md:grid-cols-3 py-20  md:max-w-7xl md:w-full md:mx-auto ">
+
+    <div className="absolute top-5 right-4 z-10 ">
+      <PublicResumeBtn />
+    </div>
       {/* Left column */}
       <div className="flex flex-col items-center md:items-start gap-4 md:col-span-1">
-
+        
         <PersonalInfoSection />
         <EducationSection />
         <SkillsSection />
