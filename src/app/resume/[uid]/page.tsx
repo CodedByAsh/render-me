@@ -16,23 +16,32 @@ import React, { useEffect, useState } from "react";
 export default function Page() {
 
   const { uid } = useParams();
+console.log("UID from params:", uid);
   const [resumeData, setResumeData] = useState(null);
+const [error, setError] = useState('');
+
+useEffect(() => {
+  if (!uid) return;
+  fetch(`/api/resume?uid=${uid}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) setError(data.error);
+      else setResumeData(data);
+    })
+    .catch(err => {
+      setError('Fetch error');
+      console.error("Fetch error:", err);
+    });
+}, [uid]);
+
+if (error) return <div>{error}</div>;
+if (!resumeData) return <div>Loading...</div>;
+
+
   
-
-    useEffect(() => {
-    fetch(`/api/resume?uid=${uid}`)
-      .then(res => res.json())
-      .then(data => setResumeData(data));
-  }, [uid]);
-
-   if (!resumeData) return <div>Loading...</div>;
-
-
     return (
    <div className=" md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
-    <div className="absolute top-5 right-4 z-10 ">
-      <ResumeEditorBtn />
-    </div>
+
       {/* Left column */}
       <div className="flex flex-col items-center md:items-start gap-4 md:col-span-1">
 
