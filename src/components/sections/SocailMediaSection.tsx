@@ -37,7 +37,7 @@ export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
          {
 !readOnly && (
            <button
-           className="bg-background  p-1 rounded-full"
+           className="bg-background p-1 rounded-full cursor-pointer"
            onClick={() => openAddModal()}
          >
            <Plus size={22} />
@@ -63,11 +63,11 @@ export default function SocialMediaSection({readOnly}: publicRouteEditorProps) {
     </a>
     {!readOnly && (
     <div className="flex gap-4 mt-2">
-      <button className="text-black hover:text-accent transition duration-200"
+      <button className="text-black hover:text-accent transition duration-200 cursor-pointer"
         onClick={() => handleDeleted(index, resumeData!.socialMedia!, setSocialMedia)}>
         <Trash2 size={18}/>
       </button>
-      <button className="text-black hover:text-accent transition duration-200" onClick={() => openEditModal(index)}>
+      <button className="text-black hover:text-accent transition duration-200 cursor-pointer" onClick={() => openEditModal(index)}>
         <SquarePen size={18}/>
       </button>
     </div>

@@ -22,7 +22,7 @@ export default function AboutSection({readOnly}: publicRouteEditorProps) {
          {
           !readOnly && (
          <button
-           className="text-black mr-2 hover:text-accent transition duration-200"
+           className="text-black mr-2 hover:text-accent transition duration-200 cursor-pointer"
            onClick={openModal}
          >
            <SquarePen />

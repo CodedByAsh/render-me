@@ -29,14 +29,13 @@ export default function HobbySection({readOnly}: publicRouteEditorProps) {
   };
 
   return (
-
      <div className="w-[350px] md:w-full">
        <div className="flex justify-between items-center mb-6">
          <h2 className="font-bold text-2xl">Hobbies & Interests</h2>
          {
 !readOnly && (
          <button
-           className="bg-background p-1 rounded-full"
+           className="bg-background p-1 rounded-full cursor-pointer"
            onClick={() => handleOpenAddModal()}
          >
            <Plus size={20} />
@@ -53,15 +52,14 @@ export default function HobbySection({readOnly}: publicRouteEditorProps) {
           <img src={`/${hobby.icon}.png`} alt={hobby.name} className="w-10 h-10 p-2 bg-accent rounded-full"/>
           <h3 className="text-lg font-normal">{hobby.name}</h3>
 
-
 {!readOnly && (
           <div className="flex items-center gap-2 ml-auto">
-            <button className="text-black hover:text-accent transition duration-200"
+            <button className="text-black hover:text-accent transition duration-200 cursor-pointer"
             onClick={() => handleDeleted(index, hobbies, setHobbies)}>
             
               <Trash2 size={18}/>
             </button>
-            <button className="text-black hover:text-accent transition duration-200"
+            <button className="text-black hover:text-accent transition duration-200 cursor-pointer"
             onClick={() => handleEditModal(index)}>
               <SquarePen size={18}/>
             </button>

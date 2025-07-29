@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -43,29 +44,39 @@ export default function SignIn() {
     }
   };
 
+  // return (
+  //   <div className="flex items-center justify-center h-screen">
+  //     <Card className="py-8 px-4 bg-background border-none shadow-sm w-[500px]  ">
+  //       <CardHeader className="mb-8">
+  //         <CardTitle className="text-3xl ">
+  //           Welcome to Render<span className="text-[#7DD2FC]">ME</span>
+  //         </CardTitle>
+  //         <CardDescription className="text-s font-light opacity-75">
+  //           Create your own digital CV and share it anywhere
+  //         </CardDescription>
+  //         <CardAction>Sign In</CardAction>
+  //       </CardHeader>
+  //       <CardContent className="flex flex-col gap-6">
+  //         <Button onClick={handleGoogleSignIn} className="bg-[#FFFCF3]">
+  //           <FcGoogle />
+  //           Sign in with Google
+  //         </Button>
+  //         <Button onClick={handleGitHubSignIn} className="bg-[#FFFCF3]">
+  //           <FaGithub />
+  //           Sign in with GitHub
+  //         </Button>
+  //       </CardContent>
+  //     </Card>
+  //   </div>
+  // );
+
+
   return (
-    <div className="flex items-center justify-center h-screen">
-      <Card className="py-8 px-4 bg-background border-none shadow-sm w-[500px]  ">
-        <CardHeader className="mb-8">
-          <CardTitle className="text-3xl ">
-            Welcome to Render<span className="text-[#7DD2FC]">ME</span>
-          </CardTitle>
-          <CardDescription className="text-s font-light opacity-75">
-            Create your own digital CV and share it anywhere
-          </CardDescription>
-          <CardAction>Sign In</CardAction>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-6">
-          <Button onClick={handleGoogleSignIn} className="bg-[#FFFCF3]">
-            <FcGoogle />
-            Sign in with Google
-          </Button>
-          <Button onClick={handleGitHubSignIn} className="bg-[#FFFCF3]">
-            <FaGithub />
-            Sign in with GitHub
-          </Button>
-        </CardContent>
-      </Card>
+    <div className="grid grid-cols-2 h-screen">
+      <div className="col-span-1">
+        <Image src="/logo.png" alt="Logo" />
+      </div>
+      <div className="col-span-1"></div>
     </div>
-  );
+  )
 }

@@ -36,14 +36,14 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
   <h2 className="font-bold text-2xl ">Education & Courses</h2>
   {!readOnly && (
 
-    <button className=" bg-background p-1 rounded-full" onClick={openAddModal}>
+    <button className=" bg-background p-1 rounded-full cursor-pointer" onClick={openAddModal}>
       <Plus size={22} />
     </button>
 
   )}
 
   </div>
-  <div className="bg-background p-2 md:p-3 rounded-2xl group relative">
+  <div className="bg-background p-2 md:p-3 rounded-2xl group relative cursor-pointer">
     
 
 {resumeData?.education?.length ? (
@@ -63,12 +63,12 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
         </div>
         {!readOnly && (
         <div className="flex items-start justify-center gap-2">
-      <button className=" text-black mr-2 hover:text-accent transition duration-200" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
+      <button className=" text-black mr-2 hover:text-accent transition duration-200 cursor-pointer" onClick={() => handleDeleted(arrayIndex, resumeData.education!, setEducation)}>
         <Trash2 size={18}/>
       </button>
       <button
         onClick={() => openEditModal(arrayIndex)}
-        className=" text-black mr-2 hover:text-accent transition duration-200"
+        className=" text-black mr-2 hover:text-accent transition duration-200 cursor-pointer"
       >
         <SquarePen size={18}/>
       </button>

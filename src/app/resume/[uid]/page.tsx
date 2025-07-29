@@ -40,38 +40,34 @@ if (!resumeData) return <div>Loading...</div>;
 
   
     return (
-   <div className=" md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
+  <div className=" md:grid md:grid-cols-3 py-15  md:max-w-7xl md:w-full md:mx-auto ">
+    {/* Left column */}
+    <div className="flex flex-col items-center md:items-start gap-4 md:col-span-1">
+      <PersonalInfoSection readOnly />
+      <EducationSection readOnly />
+      <SkillsSection readOnly  />
+    </div>
 
-      {/* Left column */}
-      <div className="flex flex-col items-center md:items-start gap-4 md:col-span-1">
-
-        <PersonalInfoSection readOnly/>
-        <EducationSection  readOnly/>
-        <SkillsSection  readOnly/>
+    <div className="md:col-span-2 md:mx-auto mt-4 md:mt-0 flex flex-col md:block items-center md:items-start">
+      <div className="md:grid md:grid-cols-2  md:gap-10 flex gap-2 items-start justify-center md:justify-start ">
+        <PortfolioSection readOnly  />
+        <ContactSection readOnly />
       </div>
-
-      <div className="md:col-span-2 md:mx-auto mt-4 md:mt-0 flex flex-col md:block items-center md:items-start">
-        <div className="md:grid md:grid-cols-2  md:gap-10 flex gap-2 items-start justify-center md:justify-start ">
-          <PortfolioSection readOnly />
-          <ContactSection  readOnly />
+      <div className="mt-4 md:mt-6">
+        <AboutSection readOnly />
+      </div>
+      <div className="mt-4 md:mt-6">  
+        <ExperienceSection readOnly  />
+      </div>
+      <div className="mt-4 md:mt-6 md:grid md:grid-cols-3 md:gap-10">
+        <div className="md:col-span-1">
+          <HobbySection readOnly />
         </div>
-        <div className="mt-4 md:mt-6">
-          <AboutSection  readOnly />
+        <div className="mt-4 md:mt-0 md:col-span-2">
+          <SocialMediaSection readOnly />
         </div>
-        <div className="mt-4 md:mt-6">  
-          <ExperienceSection readOnly />
-        </div>
-        <div className="mt-4 md:mt-6 md:grid md:grid-cols-3 md:gap-10">
-          <div className="md:col-span-1">
-            <HobbySection readOnly />
-          </div>
-          <div className="mt-4 md:mt-0 md:col-span-2">
-            <SocialMediaSection  readOnly />
-          </div>
-          
-        </div>
-
       </div>
     </div>
+  </div>
   );
 }

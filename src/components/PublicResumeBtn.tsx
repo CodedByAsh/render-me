@@ -17,7 +17,7 @@ export default function PublicResumeBtn() {
           if (user?.uid) {
             router.push(`/resume/${user.uid}`);       
       }}
-     } className="px-4 py-2 bg-black text-white  rounded-2xl">
+     } className="px-4 py-2 bg-black text-white  rounded-2xl cursor-pointer hover:bg-gray-800">
         View Public Resume
       </button>
     </div>
