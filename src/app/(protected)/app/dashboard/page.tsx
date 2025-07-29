@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function Dashboard() {
   return (
-    <main className="m-4 h-[600px] w-screen flex flex-col items-center justify-center space-x-10">
+    <main className="m-4 h-[600px] flex flex-col justify-center items-center">
       <IntroText />
       <Link href={"/app/resumeEditor"}>
         <Button className="bg-black w-[300px] py-4 text-white hover:bg-gray-800 cursor-pointer">
