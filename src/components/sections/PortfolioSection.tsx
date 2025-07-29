@@ -20,7 +20,7 @@ export default function PortfolioSection({readOnly}: publicRouteEditorProps) {
         <h2 className="font-bold text-2xl">Portfolio</h2>
         {!readOnly && (
         <button
-          className="text-black md:mr-2 hover:text-accent transition duration-200"
+          className="text-black md:mr-2 hover:text-accent transition duration-200 cursor-pointer"
           onClick={openModal}
         >
           <SquarePen className="w-5 h-5 md:w-6 md:h-6" />

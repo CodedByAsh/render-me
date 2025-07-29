@@ -43,7 +43,7 @@ const handleEditBtn = (index: number) => {
          <h2 className="font-bold text-2xl">Experience</h2>
          {!readOnly && (
          <button
-           className="bg-background p-1 rounded-full"
+           className="bg-background p-1 rounded-full cursor-pointer"
            onClick={() => AddBtnFunc()}
          >
            <Plus size={20} />
@@ -72,10 +72,10 @@ const handleEditBtn = (index: number) => {
     {!readOnly && (
 
     <div className="flex gap-2 ml-2">
-      <button className="text-black hover:text-accent transition duration-200" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
+      <button className="text-black hover:text-accent transition duration-200 cursor-pointer" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
         <Trash2 size={18} />
       </button>
-      <button className="text-black hover:text-accent transition duration-200" onClick={() => handleEditBtn(index)}>
+      <button className="text-black hover:text-accent transition duration-200 cursor-pointer" onClick={() => handleEditBtn(index)}>
         <SquarePen size={18} />
       </button>
     </div>
@@ -93,10 +93,10 @@ const handleEditBtn = (index: number) => {
   </div>
       {!readOnly && (
         <div className="flex gap-10">
-     <button className="mr-[-20px] text-black hover:text-accent transition duration-200" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
+     <button className="mr-[-20px] text-black hover:text-accent transition duration-200 cursor-pointer" onClick={() => handleDeleted(index, resumeData.experience!, setExperience)}>
     <Trash2 size={18} />
   </button>
-  <button className="text-black hover:text-accent transition duration-200" onClick={() => handleEditBtn(index)}>
+  <button className="text-black hover:text-accent transition duration-200 cursor-pointer" onClick={() => handleEditBtn(index)}>
     <SquarePen size={18} />
   </button>
         </div>

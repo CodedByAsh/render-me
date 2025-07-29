@@ -37,7 +37,7 @@ export default function PersonalInfoSection({
          
           {!readOnly && (
             <button
-              className="text-black md:mr-2 hover:text-accent transition duration-200"
+              className="text-black md:mr-2 hover:text-accent transition duration-200 cursor-pointer"
               onClick={openModal}
             >
               <SquarePen />

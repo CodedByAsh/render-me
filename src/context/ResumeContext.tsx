@@ -17,6 +17,7 @@ import {
 } from "@/lib/types";
 import { getEmptyResumeData } from "@/lib/utils";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
 type ResumeContextType = {
   resumeData: ResumeData | null;
@@ -39,14 +40,16 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
   const [resumeData, setResumeData] = useState<ResumeData | null>(null);
   const [_loading, setLoading] = useState(true);
   const { user } = useAuth();
+  const params = useParams();
 
   // Data fetch from database when componenet mounts
   useEffect(() => {
     const fetchResume = async () => {
-      if (!user) return;
+      const uid = user?.uid || params?.uid;
+      if (!uid) return;
       setLoading(false);
       try {
-        const resp = await fetch(`/api/resume?uid=${user.uid}`);
+        const resp = await fetch(`/api/resume?uid=${uid}`);
         if (resp.ok) {
           const data = await resp.json();
           setResumeData(data);
@@ -59,7 +62,7 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     fetchResume();
-  }, [user]);
+  }, [user, params]);
 
   //setter methods
   const setPersonalInfo = async (info: PersonalInfo) => {

@@ -39,7 +39,7 @@ export default function SkillsSection({readOnly}: publicRouteEditorProps) {
   <div className="flex justify-between items-center mb-4 md:mb-6">
   <h2 className="font-bold text-2xl">Skills</h2>
   {!readOnly && (
-    <button className=" bg-background p-1 rounded-full" onClick={() => AddSkillBtn()}>
+    <button className=" bg-background p-1 rounded-full cursor-pointer" onClick={() => AddSkillBtn()}>
       <Plus size={22} />
     </button>
 
