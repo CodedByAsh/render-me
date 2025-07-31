@@ -8,6 +8,8 @@ import { Plus,  SquarePen, Trash2 } from "lucide-react";
 import { handleDeleted } from "@/lib/utils";
 
 import { publicRouteEditorProps } from "@/lib/types";
+import { Tooltip } from "../ui/tooltip";
+import { TooltipArrow, TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip";
 
 export default function SkillsSection({readOnly}: publicRouteEditorProps) {
   const { resumeData, setSkills } = useResumeContext();
@@ -53,14 +55,27 @@ export default function SkillsSection({readOnly}: publicRouteEditorProps) {
   resumeData.skills.map((data, arrayIndex) => (
     <div
       key={arrayIndex}
-      className="flex items-center w-full gap-8 mb-5"
     >
+      <div>
+
+
+      <Tooltip>
+      <TooltipTrigger asChild>
+        <div className="flex items-center w-full gap-8 mb-5 ">
       {/* Skill Icon */}
       <img src={`/${data.image}.svg`} alt={data.title} className="w-8 h-8 rounded" />
       {/* Skill Title Centered */}
-      <span className="text-start font-semibold text-gray-800 w-25">{data.title}</span>
+      <span className="text-start font-semibold text-gray-800 w-[150px]">{data.title}</span>
       {/* Percentage Bar */}
-      <div className="flex items-center gap-2 w-25">
+      { readOnly ? (
+              <div className="flex items-center gap-2 w-[300px]">
+        <div className="w-full h-2.5 bg-gray-300 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-accent rounded-full"
+            style={{ width: `${data.level}%` }}
+          ></div>
+        </div>
+      </div> ): (      <div className="flex items-center gap-2 w-25">
         <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">
           <div
             className="h-full bg-accent rounded-full"
@@ -68,23 +83,31 @@ export default function SkillsSection({readOnly}: publicRouteEditorProps) {
           ></div>
         </div>
       </div>
+      )}
       {!readOnly && (
-      <div className="flex items-center ml-auto gap-4">
+        <div className="flex items-center ml-auto gap-4">
       <button
         onClick={() => handleDeleted(arrayIndex, skills, setSkills)}
         className="ml-auto text-black  hover:text-accent transition duration-200"
         title="Delete skill"
-      >
+        >
         <Trash2 size={18}/>
       </button>
       <button className="text-black  hover:text-accent transition duration-200"
         onClick={() => EditSkillBtn(arrayIndex)}
-      >
+        >
         <SquarePen size={18}/>
       </button>
       </div>
       )}
-
+</div>
+      </TooltipTrigger> 
+      <TooltipContent className="bg-black text-white px-3 py-1 rounded shadow-lg text-xs w-25 text-center">
+       {`${data.level}%`}
+       <TooltipArrow className="fill-black" />
+      </TooltipContent>
+</Tooltip> 
+      </div>
     </div>
   ))
 ) : (
