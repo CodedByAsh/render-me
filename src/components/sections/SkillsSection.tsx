@@ -48,7 +48,7 @@ export default function SkillsSection({readOnly}: publicRouteEditorProps) {
   )}
 
     </div>
-  <div className="bg-background p-3 rounded-2xl group relative">
+  <div className="bg-background p-4 rounded-2xl group relative">
 
 
 {resumeData?.skills?.length ? (

@@ -43,7 +43,7 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
   )}
 
   </div>
-  <div className="bg-background p-2 md:p-3 rounded-2xl group relative cursor-pointer">
+  <div className="bg-background p-4 md:p-3 rounded-2xl group relative cursor-pointer">
     
 
 {resumeData?.education?.length ? (
