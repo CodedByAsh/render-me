@@ -28,7 +28,12 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
     setIsModalOpen(true);
   };
 
-
+  function formatDate(dateStr?: string) {
+    if (!dateStr) return "Present";
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return "Present";
+    return date.toLocaleString("en-US", { month: "short", year: "numeric" });
+  }
 
   return (
 <div className="w-[350px] md:w-[400px]">
@@ -55,8 +60,8 @@ export default function EducationSection({ readOnly }: publicRouteEditorProps) {
     >
       <div className="flex items-center justify-between">
         <div>
-      <div className="bg-accent w-30 p-1 rounded-2xl text-center text-sm">
-        {new Date(data.startDate).getFullYear()} - {data.endDate ? new Date(data.endDate).getFullYear() : "Present"}
+      <div className="bg-accent w-40 p-1 rounded-2xl text-center text-sm mb-1">
+         {formatDate(data.startDate)} - {data.endDate ? formatDate(data.endDate) : "Present"}
       </div>
       <h3 className="text-xl font-semibold">{data.school}</h3>
       <p className="text-md">{data.degree}</p>
