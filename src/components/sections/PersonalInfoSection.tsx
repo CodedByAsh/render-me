@@ -20,6 +20,7 @@ export default function PersonalInfoSection({
 
   const jobtitle = resumeData?.personalInfo.title ? resumeData.personalInfo.title : "Web Developer";
 
+
   return (
     <div>
      
@@ -33,8 +34,15 @@ export default function PersonalInfoSection({
 
     </div>
       <div className="flex md:flex-col items-center md:items-start justify-center md:mb-4 md:w-[400px]">
-        <div className="flex items-center justify-center gap-6 mb-4 md:mb-0">
-         
+        <div className="flex items-center justify-center gap-2 mb-4 md:mb-0">
+         { readOnly && 
+        <a href="/AshleyWilliamsResume.pdf" download>
+        <button type="button" className="bg-black text-accent px-4 py-1 rounded-2xl text-sm font-semibold cursor-pointer">
+          Download Resume
+         </button>
+</a>
+         }
+          
           {!readOnly && (
             <button
               className="text-black md:mr-2 hover:text-accent transition duration-200 cursor-pointer"
@@ -43,7 +51,7 @@ export default function PersonalInfoSection({
               <SquarePen />
             </button>
           )}
-          <span className="py-1 bg-accent px-12 font-semibold text-sm md:mb-3 rounded-2xl">
+          <span className="py-1 bg-accent px-12 font-semibold text-sm  rounded-2xl">
             {jobtitle}
           </span>
         </div>
