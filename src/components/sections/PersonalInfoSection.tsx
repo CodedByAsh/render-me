@@ -20,7 +20,6 @@ export default function PersonalInfoSection({
 
   const jobtitle = resumeData?.personalInfo.title ? resumeData.personalInfo.title : "Web Developer";
 
-const handleResumeDownload = () => {}
 
   return (
     <div>
@@ -37,8 +36,8 @@ const handleResumeDownload = () => {}
       <div className="flex md:flex-col items-center md:items-start justify-center md:mb-4 md:w-[400px]">
         <div className="flex items-center justify-center gap-2 mb-4 md:mb-0">
          { readOnly && 
-<a href="/AshleyWilliamsResume.pdf" download>
-  <button type="button" className="bg-black text-accent px-4 py-1 rounded-2xl text-sm font-semibold cursor-pointer">
+        <a href="/AshleyWilliamsResume.pdf" download>
+        <button type="button" className="bg-black text-accent px-4 py-1 rounded-2xl text-sm font-semibold cursor-pointer">
           Download Resume
          </button>
 </a>
