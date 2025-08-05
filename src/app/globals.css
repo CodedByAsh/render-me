@@ -16,3 +16,31 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
+
+.pseudo-underline {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pseudo-underline::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px; /* spacing below text */
+  height: 3px;   /* thickness */
+  background: currentColor;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.pseudo-underline:hover::after,
+.pseudo-underline:focus::after {
+  opacity: 1;
+}
