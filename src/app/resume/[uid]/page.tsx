@@ -76,9 +76,7 @@ const [resumeData, setResumeData] = useState<ResumeData | null>(null);
         </div>
       </div>
       {/* Interactive Resume Content */}
-      <div
-        className="md:grid md:grid-cols-3 py-15 md:max-w-7xl md:w-full md:mx-auto"
-      >
+      <div className="md:grid md:grid-cols-3 py-15 md:max-w-7xl md:w-full md:mx-auto">
         {/* Left column */}
         <div className="flex flex-col items-center md:items-start gap-4 md:col-span-1">
           <PersonalInfoSection readOnly />
@@ -86,14 +84,15 @@ const [resumeData, setResumeData] = useState<ResumeData | null>(null);
           <SkillsSection readOnly />
         </div>
         <div className="md:col-span-2 md:mx-auto mt-4 md:mt-0 flex flex-col md:block items-center md:items-start">
-          <div className="md:grid md:grid-cols-2 md:gap-10 flex gap-2 items-start justify-center md:justify-start">
+          {/* Only this row is items-start on mobile */}
+          <div className="md:grid md:grid-cols-2 md:gap-10 flex flex-col gap-4 items-start w-full px-10 md:px-0">
             <PortfolioSection readOnly />
             <ContactSection readOnly />
           </div>
-          <div className="mt-4 md:mt-6">
+          <div className="mt-4 md:mt-6 flex items-center">
             <AboutSection readOnly />
           </div>
-          <div className="mt-4 md:mt-6">
+          <div className="mt-4 md:mt-6 flex items-center">
             <ExperienceSection readOnly />
           </div>
           <div className="mt-4 md:mt-6 md:grid md:grid-cols-3 md:gap-10">
