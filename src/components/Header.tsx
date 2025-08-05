@@ -17,10 +17,10 @@ export default function Header() {
   }, []);
 
   return (
-    <div className="flex justify-between w-[100vw] md:px-82 h-[70px] sticky py-4 top-0  shadow-xs items-center bg-white z-999">
+    <div className="flex justify-between w-[100vw] px-5 md:px-82 h-[70px] sticky py-4 top-0  shadow-xs items-center bg-white z-999">
       <div className="flex items-center gap-4">
         <img src="/logo.png" alt="Logo" className="w-11 h-11" />
-        <p className="text-2xl ">
+                <p className="text-2xl hidden sm:block">
           Render<span className="font-bold text-accent">Me</span>
         </p>
       </div>
