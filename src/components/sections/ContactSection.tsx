@@ -10,9 +10,15 @@ export default function ContactSection({readOnly}: publicRouteEditorProps) {
   const { resumeData } = useResumeContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+
   const openModal = () => setIsModalOpen(true);
 
   const contact = resumeData?.contact;
+
+
+  const mapsURL = contact?.address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`
+    : "South Africa";
 
    return (
      <div>
@@ -43,7 +49,9 @@ export default function ContactSection({readOnly}: publicRouteEditorProps) {
     <div className="flex items-center gap-2 md:gap-6">
       {/* Location Icon */}
       <MapPin className="text-black w-5 h-5 md:w-7 md:h-7"  />
-      <span className="text-sm">{contact.address ? contact.address : "South Africa"}</span>
+      <a href={mapsURL} target="_blank" rel="noopener noreferrer">
+        <span className="text-sm">{contact.address ? contact.address : "South Africa"}</span>
+      </a>
     </div>
   </div>
 ) : (

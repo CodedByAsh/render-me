@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { useResumeContext } from "@/context/ResumeContext";
 import { Contact } from "@/lib/types";
 import { Button } from "../ui/button";
+import PlacesAutocomplete from "react-places-autocomplete";
 
 export default function ContactForm({
   setIsModalOpen,
@@ -12,12 +13,14 @@ export default function ContactForm({
   setIsModalOpen: (open: boolean) => void;
 }) {
   const { resumeData, setContact } = useResumeContext();
+ 
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    control,
   } = useForm<Contact>({
     defaultValues: resumeData?.contact || {
       phone: "",
@@ -89,13 +92,46 @@ export default function ContactForm({
           )}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Address
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+            Location
           </label>
-          <input
-            {...register("address")}
-            type="text"
-            className="w-full border border-gray-300 rounded-md p-2"
+          <Controller
+            name="address"
+            control={control}
+            render={({ field }) => (
+              <PlacesAutocomplete
+                value={field.value || ""}
+                onChange={field.onChange}
+                onSelect={field.onChange}
+              >
+                {({ getInputProps, suggestions, getSuggestionItemProps, loading }: any) => (
+                  <div>
+                    <input
+                      {...getInputProps({
+                        placeholder: "Type your location...",
+                        className: "w-full border border-gray-300 rounded-md p-2",
+                      })}
+                    />
+                    <div className="autocomplete-dropdown-container bg-white border rounded shadow">
+                      {loading && <div>Loading...</div>}
+                      {suggestions.map((suggestion: any, idx: number) => {
+                        const className = suggestion.active
+                          ? "suggestion-item--active bg-gray-200"
+                          : "suggestion-item";
+                        return (
+                          <div
+                            {...getSuggestionItemProps(suggestion, { className })}
+                            key={idx}
+                          >
+                            <span>{suggestion.description}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </PlacesAutocomplete>
+            )}
           />
         </div>
         <div className="flex gap-2 pt-4">
