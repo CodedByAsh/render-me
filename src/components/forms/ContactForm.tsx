@@ -7,6 +7,17 @@ import { Contact } from "@/lib/types";
 import { Button } from "../ui/button";
 import PlacesAutocomplete from "react-places-autocomplete";
 
+type PlacesAutocompleteRenderProps = {
+  getInputProps: (options?: object) => React.InputHTMLAttributes<HTMLInputElement>;
+  suggestions: Array<{
+    description: string;
+    active: boolean;
+
+  }>;
+  getSuggestionItemProps: (suggestion: any, options?: object) => object;
+  loading: boolean;
+};
+
 export default function ContactForm({
   setIsModalOpen,
 }: {
@@ -92,7 +103,7 @@ export default function ContactForm({
           )}
         </div>
         <div>
-  <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
             Location
           </label>
           <Controller
@@ -104,7 +115,12 @@ export default function ContactForm({
                 onChange={field.onChange}
                 onSelect={field.onChange}
               >
-                {({ getInputProps, suggestions, getSuggestionItemProps, loading }: any) => (
+                {({
+                  getInputProps,
+                  suggestions,
+                  getSuggestionItemProps,
+                  loading,
+                }: PlacesAutocompleteRenderProps) => (
                   <div>
                     <input
                       {...getInputProps({
@@ -114,7 +130,7 @@ export default function ContactForm({
                     />
                     <div className="autocomplete-dropdown-container bg-white border rounded shadow">
                       {loading && <div>Loading...</div>}
-                      {suggestions.map((suggestion: any, idx: number) => {
+                      {suggestions.map((suggestion: { description: string; active: boolean }, idx: number) => {
                         const className = suggestion.active
                           ? "suggestion-item--active bg-gray-200"
                           : "suggestion-item";
